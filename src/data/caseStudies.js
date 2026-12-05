@@ -153,6 +153,97 @@ export const caseStudies = {
     quote:
       "Some experiences do not end when the moment is over. They remain in what we carry forward.",
   },
+  "wyrmfern-hall": {
+    introduction: "A vision was presented to me, and I brought it to life.",
+    sections: [
+      {
+        title: "From vision to working product",
+        paragraphs: [
+          "Wyrmfern Hall demonstrates what is possible when imagination meets thoughtful design and technical expertise. Starting with a vision for an enchanting educational experience, I developed a distinctive institutional identity, an immersive fictional world, four age-based schools, illustrated learning environments, and interactive educational challenges.",
+          "Through product strategy, creative direction, experience design, and full-stack development, I transformed that vision into a functioning digital product with the foundations for continued growth.",
+        ],
+      },
+      {
+        title: "Planning the first release",
+        paragraphs: [
+          "I turned the initial vision into a plan for a public preview. I defined what visitors could explore on the first release and chose the Lantern Vault as the first complete activity, from finding the entrance to getting feedback and replaying a challenge.",
+          "I also shaped the experience around four age-based schools. An experience that feels inviting to a four-year-old needs different language and challenges from one that engages a teenager. A shared fictional world gave the schools a connection while leaving room for each to develop its own learning focus.",
+        ],
+      },
+      {
+        title: "Four schools in one world",
+        paragraphs: [
+          "Each school has its own crest and a theme that reflects the kind of discovery it is designed to encourage.",
+        ],
+        items: [
+          "Fernling School — ages 4–6 · Wonder and Discovery",
+          "Lantern School — ages 7–9 · Curiosity and Exploration",
+          "Wyrmkeeper School — ages 10–12 · Reasoning and Adventure",
+          "Astral School — ages 13–16 · Knowledge and Mastery",
+        ],
+      },
+      {
+        title: "Exploration and the Lantern Vault",
+        paragraphs: [
+          "In the public preview, visitors can explore illustrated environments and discover a hidden passage into the Lantern Vault. Inside, mathematical and logical reasoning challenges give that discovery a purpose.",
+          "The challenge flow offers hints when visitors get stuck, explains the reasoning behind answers, shows progress, and supports replay. Each element helps visitors understand what they tried and decide whether to attempt the challenge again.",
+        ],
+      },
+    ],
+    decisions: [
+      {
+        title: "Give each age group a distinct identity",
+        context: "The intended audience spans early childhood through the teenage years.",
+        decision: "Create four age-based schools with their own names, crests, and learning themes.",
+        reason: "The shared world ties the schools together while giving each age group a starting point suited to its interests and development.",
+        tradeoff: "Each school will need its own content and interaction choices as the academy develops.",
+      },
+      {
+        title: "Turn a discovery into a learning activity",
+        context: "Illustrated environments can spark curiosity and invite visitors to explore.",
+        decision: "Use a hidden passage to lead to a playable vault with hints, explanations, progress, and replay.",
+        reason: "The puzzle connects the excitement of finding a new place with an opportunity to practice reasoning and learn from another attempt.",
+        tradeoff: "Clues and feedback need to support visitors through the challenge while preserving the satisfaction of solving it.",
+      },
+      {
+        title: "Launch a focused public preview",
+        context: "The long-term academy would need age-specific content and systems to support learners and their families.",
+        decision: "Publish the introduction and Lantern Vault as the first working experience, supported by world-building and design system documentation.",
+        reason: "A focused release demonstrates how illustration, interaction, and feedback work together and provides a foundation for future school experiences.",
+        tradeoff: "The first release offers a focused set of experiences while the wider academy is being planned.",
+      },
+    ],
+    creativeProcess:
+      "I developed the institutional crest, four school crests, and illustrated environments as parts of the same fictional institution. I used visual storytelling to tie the interface to the world, from how visitors recognize each school to how they discover the Lantern Vault. The world-building documentation and design system give future spaces and challenges a shared visual language.",
+    technical:
+      "I built the preview with Next.js 16, React, TypeScript, and CSS and deployed it on Vercel. The Lantern Vault brings navigation, puzzle interactions, hints, answer explanations, progress tracking, and replay into a complete user flow. I planned for the product to grow by giving the schools a common design system and establishing an interaction pattern that future challenges can build on.",
+    considerations: {
+      title: "Accessibility in an illustrated world",
+      paragraphs: [
+        "The public preview uses responsive layouts and keyboard-accessible interactions. Exploration and puzzle controls need to remain usable across screen sizes and input methods, including when the artwork is central to the experience.",
+        "Hints and explanations give visitors more than one way to engage with a challenge. As the schools develop, instructions and feedback will need to match the reading level and reasoning skills of each age group.",
+      ],
+    },
+    outcomes: [
+      "Live introductory website with responsive layouts and keyboard-accessible interactions",
+      "Original institutional identity and crest, plus four school identities and crests",
+      "Illustrated learning environments, a hidden passage, and the playable Lantern Vault",
+      "Mathematical and logical reasoning puzzles with hints, explanations, progress tracking, and replay",
+      "World-building documentation and design system foundations",
+    ],
+    lessons: [
+      "A shared setting can give four age groups different entry points into the same world.",
+      "Hints and answer explanations make a puzzle a chance to practice reasoning.",
+      "A focused playable preview gives the wider product a concrete starting point.",
+    ],
+    next:
+      "The long-term goal is a comprehensive online academy that can also support homeschooling families. Age-specific curricula, student accounts, and learning management features are planned for future phases. The live preview introduces the school identities and lets visitors try the Lantern Vault.",
+    inquiry: {
+      heading: "What could your vision become?",
+      text: "Wyrmfern Hall is an example of what I can do for others. You do not need to arrive with a technical specification, a finished design, or even a fully developed plan. You can come to me with a vision, and together we can explore what it could become.",
+      closing: "Your vision. My creativity and technical expertise. Something extraordinary brought to life.",
+    },
+  },
   "medicare-before-you-switch": {
     introduction:
       "I created Medicare Before You Switch for beneficiaries, people approaching eligibility, caregivers, and families trying to make sense of benefit claims and coverage decisions.",

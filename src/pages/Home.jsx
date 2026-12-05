@@ -137,13 +137,11 @@ export default function Home() {
           </h2>
 
           <p>
-            Explore digital products I've conceived,
-            designed, developed, launched, and maintained
-            across web and mobile. Each serves a different
-            audience and purpose, but all reflect an
-            end-to-end approach to building thoughtful,
-            useful experiences that continue evolving
-            beyond launch.
+            Explore digital products I’ve designed, built, launched,
+            and maintained across web and mobile. Each serves a
+            different audience and purpose and shows how I carry
+            a project from an initial idea through launch and
+            continued development.
           </p>
         </div>
 
@@ -337,12 +335,11 @@ export default function Home() {
           </h2>
 
           <p>
-            Stabile USA is the parent company and creative
-            home for my independent digital products.
+            Stabile USA is the creative home for a collection of
+            independent digital products.
             Each venture has its own purpose, audience,
             and identity, while sharing a commitment to
-            useful ideas, thoughtful execution, long-term
-            ownership, and continuous improvement.
+            useful ideas, thoughtful execution, and continued development.
           </p>
 
           <ExternalLink

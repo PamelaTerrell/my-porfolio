@@ -73,22 +73,11 @@ html {
   text-align: center;
 }
 
-.stabile-logo-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  margin-bottom: clamp(28px, 4vw, 48px);
-}
-
-.stabile-main-logo {
+.stabile-brand-artwork {
   display: block;
-  width: min(980px, 92vw);
-  max-height: 76vh;
+  width: min(100%, 1200px);
   height: auto;
-  object-fit: contain;
-  object-position: center;
-  filter: drop-shadow(0 28px 70px rgba(0, 0, 0, 0.48));
+  margin-bottom: clamp(28px, 4vw, 56px);
 }
 
 .stabile-hero-copy {
@@ -481,11 +470,6 @@ html {
   .stabile-hero {
     width: min(100% - 28px, 1320px);
     padding-top: 18px;
-  }
-
-  .stabile-main-logo {
-    width: min(100%, 760px);
-    max-height: none;
   }
 
   .stabile-hero h1 {

@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 import ExternalLink from "../components/ExternalLink";
 import "./StabileUSA.css";
 import { externalSites, featuredProjects, getProjectLiveLabel, supportingProjects } from "../data/projects";
+import { stabileBrandArtwork } from "../data/pageMetadata.mjs";
 
 /* Assets */
-import stabileUSALogo from "../assets/stabileusalogo.webp";
 import pjtImage from "../assets/PJT.jpg";
 
 const studioProjects = [
@@ -18,27 +18,26 @@ export default function StabileUSA() {
     <div className="stabile-page">
       <main id="main-content" tabIndex={-1}>
         <section className="stabile-hero" aria-labelledby="stabile-title">
-          <div className="stabile-logo-wrap">
-            <img
-              src={stabileUSALogo}
-              alt="Stabile USA logo"
-              className="stabile-main-logo"
-              loading="eager"
-            />
-          </div>
+          <img
+            {...stabileBrandArtwork}
+            className="stabile-brand-artwork"
+            loading="eager"
+            fetchpriority="high"
+          />
 
           <div className="stabile-hero-copy">
-            <p className="stabile-eyebrow">Independent Digital Ventures</p>
+            <p className="stabile-eyebrow">Digital Media Brand</p>
 
             <h1 id="stabile-title">Stabile USA</h1>
 
             <p className="stabile-tagline">
-              Independent creative ideas. Built to last.
+              Creative ideas built to last.
               <span> Advancing the human experience.</span>
+              {" "}Stories that inspire. Solutions that endure.
             </p>
 
             <p className="stabile-intro">
-              Stabile USA is an independent digital venture company that
+              Stabile USA is Pamela J. Terrell’s independent digital media brand. It
               develops purposeful websites, useful tools, original brands, and
               story-driven platforms designed to inform, connect, empower, and
               improve everyday life.
@@ -204,7 +203,7 @@ export default function StabileUSA() {
                 <p>{venture.thesis || venture.description}</p>
 
                 <div className="stabile-venture-actions">
-                  {venture.slug && <Link to={`/projects/${venture.slug}`}>Read the case study →</Link>}
+                  {venture.caseStudyPath && <Link to={venture.caseStudyPath}>Read the case study →</Link>}
                   <ExternalLink href={venture.liveUrl || venture.url}>
                     {getProjectLiveLabel(venture)}
                   </ExternalLink>

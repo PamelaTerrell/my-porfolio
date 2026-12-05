@@ -12,7 +12,7 @@ export default function ProjectPreview({ project, flagship = false }) {
       <div className="projectPreviewContent">
         <div className="projectIdentityLine"><span className="projectIndex" aria-label={`Project ${project.index}`}>{project.index}</span><p className="sectionEyebrow">{project.classification} · {project.launchYear}</p></div>
         <Heading>{project.name}</Heading>
-        <p className="projectOwnership">{project.ownership}</p>
+        <p className="projectCredit">{project.credit ?? project.ownership}</p>
         <p className="projectCategory">{project.category}</p>
         <p className="projectThesis">{project.thesis}</p>
         <p>{project.preview}</p>
@@ -21,7 +21,7 @@ export default function ProjectPreview({ project, flagship = false }) {
         </ul>
         <ProductSignature project={project} compact />
         <div className="projectActions">
-          <Link className="primaryAction" to={`/projects/${project.slug}`}>Read the case study</Link>
+          <Link className="primaryAction" to={project.caseStudyPath}>Read the case study</Link>
           <ExternalLink className="textAction" href={project.liveUrl}>{getProjectLiveLabel(project)}</ExternalLink>
         </div>
       </div>

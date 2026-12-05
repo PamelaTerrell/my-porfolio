@@ -1,7 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { contactEmail, projectInquiryUrl } from "../data/contact";
+import { getFeaturedProject } from "../data/projects";
 import "./Portfolio.css";
+
+const wyrmfernHall = getFeaturedProject("wyrmfern-hall");
 
 const services = [
   {
@@ -124,6 +127,43 @@ export default function WorkWithMe() {
             </p>
           </div>
         </div>
+      </section>
+
+      <section
+        className="homeSection pageShell projectExample"
+        aria-labelledby="project-example-heading"
+      >
+        <div>
+          <h2 id="project-example-heading">Imagine what we could build together.</h2>
+          <p>
+            Wyrmfern Hall began with a vision someone brought to me for an
+            enchanting educational experience. I shaped the product plan,
+            designed the identity and fictional world, and built a live
+            preview with four age-based schools and a playable Lantern Vault.
+          </p>
+          <p>
+            If you have an idea for a website or application, we can start
+            with what you want people to experience and figure out what it
+            would take to build it.
+          </p>
+          <div className="projectActions">
+            <Link className="textAction" to={wyrmfernHall.caseStudyPath}>
+              Read the Wyrmfern Hall case study
+            </Link>
+            <a className="primaryAction" href={projectInquiryUrl}>
+              Tell me about your idea
+            </a>
+          </div>
+        </div>
+        <img
+          className="projectExampleImage"
+          src={wyrmfernHall.image}
+          alt={wyrmfernHall.imageAlt}
+          width="1254"
+          height="1254"
+          loading="lazy"
+          decoding="async"
+        />
       </section>
 
       <section className="homeSection pageShell">

@@ -115,6 +115,44 @@ export const featuredProjects = [
   {
     featured: true,
     index: "03",
+    name: "Wyrmfern Hall",
+    slug: "wyrmfern-hall",
+    category: "Immersive educational technology platform",
+    classification: "Educational technology product",
+    status: "Live preview and active development",
+    launchYear: 2026,
+    role: "Product developer, creative director, and full-stack engineer",
+    contribution: "Vision-to-product development",
+    parent: "Stabile USA",
+    image: "/Wyrmfern%20Hall%20Fantasy%20Academy%20Crest.png",
+    imageAlt: "Wyrmfern Hall Fantasy Academy crest",
+    liveUrl: "https://www.wyrmfernhall.com",
+    liveLabel: "Explore Wyrmfern Hall",
+    caseStudyPath: "/projects/wyrmfern-hall",
+    credit: "Part of the Stabile USA portfolio · Developed by Pamela J. Terrell",
+    signature: {
+      problem: "Making learning inviting across a wide range of ages",
+      operating: "Public introduction, illustrated environments, and interactive Lantern Vault challenges",
+    },
+    featuredDecision:
+      "Build a public preview around discovery and a playable puzzle experience as the first step toward a broader learning academy.",
+    thesis:
+      "A vision for an enchanting educational experience was presented to me. I brought it to life as Wyrmfern Hall, an immersive world for children ages 4–16 with four age-based schools and a playable reasoning challenge.",
+    preview:
+      "I developed the institutional identity, designed the illustrated world and its interfaces, and engineered the public preview, including the hidden passage and interactive Lantern Vault. The preview lays the groundwork for a future online academy.",
+    labels: [
+      "Product strategy and planning",
+      "Creative direction and visual identity",
+      "World-building and storytelling",
+      "Experience design and interactive development",
+      "Full-stack engineering and product architecture",
+    ],
+    stack: ["Next.js 16", "React", "TypeScript", "CSS", "Vercel"],
+    tone: "academy",
+  },
+  {
+    featured: true,
+    index: "04",
     name: "Medicare Before You Switch",
     slug: "medicare-before-you-switch",
     category: "Consumer education and safety platform",
@@ -155,7 +193,7 @@ export const featuredProjects = [
   },
   {
     featured: true,
-    index: "04",
+    index: "05",
     name: "Super Cleaning Lady",
     slug: "super-cleaning-lady",
     category: "Comedic cleaning and home-living brand",
@@ -200,7 +238,7 @@ export const featuredProjects = [
   },
   {
     featured: true,
-    index: "05",
+    index: "06",
     name: "I Love You So Much",
     slug: "i-love-you-so-much",
     category: "Community love-note and private sharing product",
@@ -253,7 +291,7 @@ export const featuredProjects = [
   },
   {
     featured: true,
-    index: "06",
+    index: "07",
     name: "Pinkerton Williams DAV Chapter 18",
     slug: "pinkerton-williams",
     category: "Volunteer community website",
@@ -351,7 +389,7 @@ export const supportingProjects = [
     marker:
       "Development Milestone · First Full-Stack Application",
     switchboardFeatured: true,
-    switchboardIndex: "07",
+    switchboardIndex: "08",
     switchboardEyebrow:
       "Development Milestone · First Full-Stack Application · 2024",
     switchboardCategory:

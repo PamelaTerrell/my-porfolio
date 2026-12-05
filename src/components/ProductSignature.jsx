@@ -3,7 +3,9 @@ import React from "react";
 export default function ProductSignature({ project, compact = false }) {
   const items = [
     ["Problem", project.signature.problem],
-    ["Owned", project.signature.owned],
+    project.contribution
+      ? ["Contribution", project.contribution]
+      : ["Owned", project.signature.owned],
     ["Operating", project.signature.operating],
     ["Status", `${project.status} · ${project.launchYear}`],
   ];

@@ -49,6 +49,7 @@ function click(element) {
     element.dispatchEvent(
       new MouseEvent("click", {
         bubbles: true,
+        cancelable: true,
       })
     );
   });
@@ -265,8 +266,8 @@ test("renders Selected Work from centralized project data", () => {
   view.cleanup();
 });
 
-test("preserves six featured case-study projects", () => {
-  expect(featuredProjects).toHaveLength(6);
+test("presents seven featured case-study projects in order", () => {
+  expect(featuredProjects).toHaveLength(7);
 
   expect(
     featuredProjects.map(
@@ -279,6 +280,7 @@ test("preserves six featured case-study projects", () => {
     "04",
     "05",
     "06",
+    "07",
   ]);
 
   expect(
@@ -288,11 +290,63 @@ test("preserves six featured case-study projects", () => {
   ).toEqual([
     "Crime Recordings",
     "Night Listener",
+    "Wyrmfern Hall",
     "Medicare Before You Switch",
     "Super Cleaning Lady",
     "I Love You So Much",
     "Pinkerton Williams DAV Chapter 18",
   ]);
+});
+
+test.each(["/projects", "/stabile-usa"])(
+  "%s links to the Wyrmfern Hall case study and live preview",
+  (route) => {
+    const view = renderRoute(route);
+    const card = [...view.container.querySelectorAll("article")].find(
+      (article) => article.querySelector("h3")?.textContent === "Wyrmfern Hall"
+    );
+
+    expect(card).toBeDefined();
+    expect(card.textContent).toContain("A vision for an enchanting educational experience was presented to me.");
+    expect(card.querySelector('a[href="/projects/wyrmfern-hall"]')).not.toBeNull();
+    expect(card.querySelector('a[href="https://www.wyrmfernhall.com"]').textContent)
+      .toMatch(/^Explore Wyrmfern Hall\b/);
+    if (route === "/projects") {
+      expect(card.querySelector(".projectIndex").textContent).toBe("03");
+      expect(card.querySelector("img").getAttribute("src"))
+        .toBe("/Wyrmfern%20Hall%20Fantasy%20Academy%20Crest.png");
+      expect(card.textContent).toContain("Live preview and active development");
+      expect(card.textContent).toContain("Educational technology product");
+      expect(card.textContent).toContain("Vision-to-product development");
+    }
+
+    view.cleanup();
+  }
+);
+
+test("Stabile USA uses the landscape artwork and retains its website link and sharing metadata", () => {
+  const view = renderRoute("/stabile-usa");
+  const hero = view.container.querySelector(".stabile-hero");
+  const artwork = hero.querySelector("img");
+  const imagePath = "/images/stabile-usa-brand.png";
+
+  expect(artwork.getAttribute("src")).toBe(imagePath);
+  expect([artwork.width, artwork.height]).toEqual([1672, 941]);
+  expect(artwork.alt).toContain("from mountains at sunset to a futuristic city");
+  expect(artwork.getAttribute("loading")).toBe("eager");
+  expect(hero.querySelector(".stabile-hero-copy").textContent)
+    .toContain("Stories that inspire. Solutions that endure.");
+  expect(hero.querySelector('a[href="https://stabileusa.com"]').target).toBe("_blank");
+  expect(document.head.querySelector('link[rel="canonical"]').href)
+    .toBe("https://pamelajterrell.com/stabile-usa");
+  for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+    expect(document.head.querySelector(selector).content)
+      .toBe(`https://pamelajterrell.com${imagePath}`);
+  }
+  expect(document.head.querySelector('meta[property="og:image:alt"]').content)
+    .toBe(artwork.alt);
+
+  view.cleanup();
 });
 
 test("preserves volunteer project ownership boundaries", () => {
@@ -398,7 +452,7 @@ test("Product Switchboard includes every current project", () => {
 test("promotes VinoPairings without adding a case study", () => {
   expect(
     switchboardFeaturedProjects
-  ).toHaveLength(7);
+  ).toHaveLength(8);
 
   expect(
     switchboardFeaturedProjects.map(
@@ -407,6 +461,7 @@ test("promotes VinoPairings without adding a case study", () => {
   ).toEqual([
     "Crime Recordings",
     "Night Listener",
+    "Wyrmfern Hall",
     "Medicare Before You Switch",
     "Super Cleaning Lady",
     "I Love You So Much",
@@ -426,6 +481,7 @@ test("promotes VinoPairings without adding a case study", () => {
     "05",
     "06",
     "07",
+    "08",
   ]);
 
   expect(
@@ -436,7 +492,7 @@ test("promotes VinoPairings without adding a case study", () => {
   ).toHaveLength(1);
 
   expect(
-    switchboardFeaturedProjects[6].caseStudyPath
+    switchboardFeaturedProjects.at(-1).caseStudyPath
   ).toBeUndefined();
 });
 
@@ -496,6 +552,53 @@ test("Switchboard changes the active project", () => {
       '[role="tabpanel"] h3'
     ).textContent
   ).toBe("Night Listener");
+
+  view.cleanup();
+});
+
+test("opens the Wyrmfern Hall case study from the homepage Switchboard", () => {
+  const view = renderRoute("/");
+  const panel = selectProject(view, "Wyrmfern Hall");
+
+  expect(panel.querySelector("h3").textContent).toBe("Wyrmfern Hall");
+  expect(view.container.querySelector('[role="tab"][aria-selected="true"]').textContent)
+    .toContain("Wyrmfern Hall");
+  expect(panel.querySelector("img").alt).toBe("Wyrmfern Hall Fantasy Academy crest");
+  expect(panel.querySelector(".switchboardFacts").textContent)
+    .toContain("ContributionVision-to-product development");
+  expect(panel.querySelector('a[href="https://www.wyrmfernhall.com"]').textContent)
+    .toMatch(/^Explore Wyrmfern Hall\b/);
+
+  click(panel.querySelector('a[href="/projects/wyrmfern-hall"]'));
+
+  expect(view.container.querySelector("main h1").textContent).toBe("Wyrmfern Hall");
+  expect(view.container.querySelector(".caseStudyIntroduction").textContent)
+    .toBe("A vision was presented to me, and I brought it to life.");
+  expect(view.container.querySelector(".caseStudyRole").textContent)
+    .toBe("Product developer, creative director, and full-stack engineer");
+  expect(view.container.querySelector('section[aria-labelledby="case-study-inquiry"]').textContent)
+    .toContain("Your vision. My creativity and technical expertise. Something extraordinary brought to life.");
+  expect(view.container.querySelectorAll(".caseStudySectionList li")).toHaveLength(4);
+  expect(view.container.querySelector(".checkList").textContent).toContain("playable Lantern Vault");
+  expect(view.container.querySelector(".nextDirection").textContent)
+    .toContain("student accounts, and learning management features are planned");
+  expect(document.title).toBe("Wyrmfern Hall Case Study | Pamela J. Terrell");
+  expect(document.head.querySelector('meta[name="description"]').content)
+    .toContain("turned a vision presented to her into Wyrmfern Hall");
+  expect(document.head.querySelector('link[rel="canonical"]').href)
+    .toBe("https://pamelajterrell.com/projects/wyrmfern-hall");
+  expect(document.head.querySelector('meta[property="og:url"]').content)
+    .toBe("https://pamelajterrell.com/projects/wyrmfern-hall");
+  for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+    expect(document.head.querySelector(selector).content)
+      .toBe("https://pamelajterrell.com/Wyrmfern%20Hall%20Fantasy%20Academy%20Crest.png");
+  }
+  expect(document.head.querySelector('meta[property="og:image:alt"]').content)
+    .toBe("Wyrmfern Hall Fantasy Academy crest");
+
+  click(view.container.querySelector('main a[href="/projects"]'));
+  expect(view.container.querySelector("main h1").textContent)
+    .toBe("Websites and apps I’ve built and launched");
 
   view.cleanup();
 });
@@ -801,16 +904,16 @@ test("featured and consumer filters show correct projects", () => {
     '[role="tab"]'
   );
 
-  expect(tabs).toHaveLength(7);
+  expect(tabs).toHaveLength(8);
 
   expect(
-    tabs[6].textContent
+    tabs[7].textContent
   ).toContain("VinoPairings");
 
-  tabs[5].focus();
+  tabs[6].focus();
 
   act(() => {
-    tabs[5].dispatchEvent(
+    tabs[6].dispatchEvent(
       new KeyboardEvent("keydown", {
         key: "ArrowDown",
         bubbles: true,
@@ -970,6 +1073,22 @@ test("renders collaboration page without package pricing", () => {
   expect(inquiry.pathname).toBe("agentpamelajterrell@gmail.com");
   expect(inquiry.searchParams.get("subject")).toBe("Web development project inquiry");
   expect(inquiry.searchParams.get("body")).toContain("What I'd like to build or improve:");
+
+  view.cleanup();
+});
+
+test("Work With Me connects the Wyrmfern Hall example to the case study and project inquiry", () => {
+  const view = renderRoute("/work-with-me");
+  const example = view.container.querySelector('section[aria-labelledby="project-example-heading"]');
+
+  expect(example.querySelector("h2").textContent).toBe("Imagine what we could build together.");
+  expect(example.textContent).toContain("a vision someone brought to me");
+  expect(example.querySelector("img").alt).toBe("Wyrmfern Hall Fantasy Academy crest");
+  expect(example.querySelector('a[href^="mailto:"]').href)
+    .toBe(view.container.querySelector(".workWithMeHero .primaryAction").href);
+
+  click(example.querySelector('a[href="/projects/wyrmfern-hall"]'));
+  expect(view.container.querySelector("main h1").textContent).toBe("Wyrmfern Hall");
 
   view.cleanup();
 });

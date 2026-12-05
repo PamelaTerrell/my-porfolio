@@ -30,6 +30,22 @@
   --siteAccentStrong: #d4daff;
 }
 
+.projectFrame.academy,
+.caseStudy-academy,
+.productSwitchboard.academy {
+  --projectAccent: #43876d;
+  --projectAccentText: #e2c58b;
+  --siteAccent: #c3a36a;
+  --siteAccentStrong: #ead3a3;
+}
+
+.academy :is(.projectPreviewMedia, .switchboardMedia),
+.caseStudy-academy .caseStudyHeroMedia {
+  grid-template-rows: minmax(0, 1fr);
+  background: #14231e;
+  border-color: var(--projectAccent);
+}
+
 .projectFrame.trust,
 .caseStudy-trust,
 .relatedProject.trust,
@@ -185,7 +201,7 @@
   line-height: 1;
 }
 
-.projectOwnership {
+.projectCredit {
   margin: 0 0 1rem;
   color: var(--projectAccentText, var(--siteAccentStrong)) !important;
   font-size: 0.76rem;
@@ -769,6 +785,25 @@
   gap: 4rem;
 }
 
+.projectExample {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.projectExample p {
+  max-width: 62ch;
+}
+
+.projectExampleImage {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  border: 1px solid var(--siteBorder);
+  border-radius: 1rem;
+}
+
 .collaborationSteps {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -834,6 +869,7 @@
   .quietFounderHero,
   .flagshipProject,
   .aboutPamela,
+  .projectExample,
   .splitSection {
     grid-template-columns: 1fr;
   }

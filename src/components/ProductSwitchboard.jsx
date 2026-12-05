@@ -123,7 +123,11 @@ export default function ProductSwitchboard({ groups }) {
                 <p className="switchboardThesis">{activeProject.thesis}</p>
                 <dl className="switchboardFacts">
                   <div><dt>Problem</dt><dd>{activeProject.signature.problem}</dd></div>
-                  <div><dt>Pamela’s ownership</dt><dd>{activeProject.signature.owned}</dd></div>
+                  {activeProject.contribution ? (
+                    <div><dt>Contribution</dt><dd>{activeProject.contribution}</dd></div>
+                  ) : (
+                    <div><dt>Pamela’s ownership</dt><dd>{activeProject.signature.owned}</dd></div>
+                  )}
                   <div><dt>Operating now</dt><dd>{activeProject.signature.operating}</dd></div>
                   <div><dt>Status</dt><dd>{activeProject.status} · {activeProject.launchYear}</dd></div>
                 </dl>
