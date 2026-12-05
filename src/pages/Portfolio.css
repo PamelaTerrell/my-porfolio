@@ -30,6 +30,11 @@
   --siteAccentStrong: #d4daff;
 }
 
+.reflective :is(.projectPreviewMedia, .switchboardMedia),
+.caseStudy-reflective .caseStudyHeroMedia {
+  grid-template-rows: minmax(0, 1fr);
+}
+
 .projectFrame.academy,
 .caseStudy-academy,
 .productSwitchboard.academy {

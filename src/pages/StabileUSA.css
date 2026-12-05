@@ -317,6 +317,13 @@ html {
   transform: translateY(-3px);
 }
 
+.stabile-venture-artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
 .stabile-venture-category {
   margin: 0 0 8px;
   color: var(--stabile-primary-text);

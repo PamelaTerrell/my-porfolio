@@ -196,6 +196,14 @@ export default function StabileUSA() {
           <div className="stabile-venture-grid">
             {studioProjects.map((venture) => (
               <article className="stabile-venture-card" key={venture.name}>
+                {venture.studioArtwork && (
+                  <img
+                    {...venture.studioArtwork}
+                    className="stabile-venture-artwork"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
                 <p className="stabile-venture-category">{venture.category || venture.group}</p>
 
                 <h3>{venture.name}</h3>

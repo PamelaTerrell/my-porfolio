@@ -553,6 +553,43 @@ test("Switchboard changes the active project", () => {
     ).textContent
   ).toBe("Night Listener");
 
+  const artwork = view.container.querySelector(".switchboardMedia img");
+  expect(artwork.getAttribute("src")).toBe("/images/night-listener-brand.png");
+  expect(artwork.alt).toContain("Night Listener audio storytelling wordmark");
+
+  view.cleanup();
+});
+
+test.each(["/projects", "/stabile-usa"])(
+  "%s shows the Night Listener artwork and retains its case study and listening links",
+  (route) => {
+    const view = renderRoute(route);
+    const card = [...view.container.querySelectorAll("article")].find(
+      (article) => article.querySelector("h3")?.textContent === "Night Listener"
+    );
+    const artwork = card.querySelector("img");
+
+    expect(artwork.getAttribute("src")).toBe("/images/night-listener-brand.png");
+    expect(artwork.alt).toContain("moonlit reading nook");
+    expect(card.querySelector('a[href="/projects/night-listener"]')).not.toBeNull();
+    expect(card.querySelector('a[href="https://stabileusa.com/listen"]')).not.toBeNull();
+
+    view.cleanup();
+  }
+);
+
+test("Night Listener uses the new artwork in the case study and social metadata", () => {
+  const view = renderRoute("/projects/night-listener");
+  const artwork = view.container.querySelector(".caseStudyHeroMedia img");
+  const imagePath = "/images/night-listener-brand.png";
+
+  expect(view.container.querySelector(".projectIndex").textContent).toBe("02");
+  expect(artwork.getAttribute("src")).toBe(imagePath);
+  for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+    expect(document.head.querySelector(selector).content).toBe(`https://pamelajterrell.com${imagePath}`);
+  }
+  expect(document.head.querySelector('meta[property="og:image:alt"]').content).toBe(artwork.alt);
+
   view.cleanup();
 });
 

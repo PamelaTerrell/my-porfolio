@@ -1,5 +1,4 @@
-import nightListenerPreview from "../assets/night-listener-preview.webp";
-
+import { nightListenerArtwork } from "./pageMetadata.mjs";
 import crimeRecordingsPreview from "../assets/crime-recordings-preview.jpg";
 import medicarePreview from "../assets/medicare-before-you-switch.jpg";
 import superCleaningLadyPreview from "../assets/supercleaninglady.jpg";
@@ -76,9 +75,9 @@ export const featuredProjects = [
     launchYear: 2026,
     role: "Founder, product owner, product developer, writer, and narrator",
     parent: "Stabile USA",
-    image: nightListenerPreview,
-    socialImage: "/images/night-listener-preview.png",
-    imageAlt: "Night Listener listening experience",
+    image: nightListenerArtwork.src,
+    imageAlt: nightListenerArtwork.alt,
+    studioArtwork: nightListenerArtwork,
     liveUrl: "https://stabileusa.com/listen",
     liveLabel: "Listen to Night Listener",
     caseStudyPath: "/projects/night-listener",
