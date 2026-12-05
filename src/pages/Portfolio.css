@@ -30,7 +30,7 @@
   --siteAccentStrong: #d4daff;
 }
 
-.reflective :is(.projectPreviewMedia, .switchboardMedia),
+.reflective .projectPreviewMedia,
 .caseStudy-reflective .caseStudyHeroMedia {
   grid-template-rows: minmax(0, 1fr);
 }
@@ -46,9 +46,13 @@
 
 .academy :is(.projectPreviewMedia, .switchboardMedia),
 .caseStudy-academy .caseStudyHeroMedia {
-  grid-template-rows: minmax(0, 1fr);
   background: #14231e;
   border-color: var(--projectAccent);
+}
+
+.academy .projectPreviewMedia,
+.caseStudy-academy .caseStudyHeroMedia {
+  grid-template-rows: minmax(0, 1fr);
 }
 
 .projectFrame.trust,

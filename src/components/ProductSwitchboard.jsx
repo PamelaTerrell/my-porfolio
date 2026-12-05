@@ -11,6 +11,7 @@ export default function ProductSwitchboard({ groups }) {
   const tabRefs = useRef([]);
   const activeProject = projects[activeIndex];
   const activeTone = activeProject.tone || "supporting";
+  const { image, imageAlt, imageDimensions } = activeProject;
   const visibleGroups = activeFilter === "All" ? groups : groups.filter((group) => group.name === activeFilter);
   const visibleProjects = visibleGroups.flatMap((group) => group.projects);
 
@@ -100,7 +101,7 @@ export default function ProductSwitchboard({ groups }) {
       </div>
 
       <div
-        className={`switchboardPanel${activeProject.featured ? " switchboardPanelFeatured" : " switchboardPanelSupporting"}`}
+        className="switchboardPanel"
         id="switchboard-panel"
         key={activeProject.slug || activeProject.name}
         role="tabpanel"
@@ -154,8 +155,20 @@ export default function ProductSwitchboard({ groups }) {
             </div>
           </div>
         </div>
-        <div className={`switchboardMedia${activeProject.image ? "" : " switchboardMediaUnavailable"}`} aria-label={activeProject.image ? undefined : "Preview image not available"}>
-          {activeProject.image && <img src={activeProject.image} alt={activeProject.imageAlt || `${activeProject.name} project preview`} loading={activeIndex === 0 ? "eager" : "lazy"} />}
+        <div
+          className={`switchboardMedia${image ? "" : " switchboardMediaUnavailable"}`}
+          aria-label={image ? undefined : "Preview image not available"}
+          style={imageDimensions && { "--switchboard-image-ratio": imageDimensions.width / imageDimensions.height }}
+        >
+          {image && (
+            <img
+              src={image}
+              alt={imageAlt || `${activeProject.name} project preview`}
+              width={imageDimensions?.width}
+              height={imageDimensions?.height}
+              loading={activeIndex === 0 ? "eager" : "lazy"}
+            />
+          )}
         </div>
       </div>
     </div>

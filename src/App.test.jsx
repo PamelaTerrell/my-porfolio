@@ -843,9 +843,12 @@ test("Switchboard keeps information separate from media", () => {
     ).toBe(true);
 
     if (project.image) {
-      expect(
-        media.querySelector("img")
-      ).not.toBeNull();
+      const image = media.querySelector("img");
+      expect(image).not.toBeNull();
+      expect([image.width, image.height]).toEqual([
+        project.imageDimensions.width,
+        project.imageDimensions.height,
+      ]);
     } else {
       expect(
         media.getAttribute("aria-label")
