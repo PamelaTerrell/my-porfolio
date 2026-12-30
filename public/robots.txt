@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pamelajterrell.com/sitemap.xml
+Sitemap: https://www.pamelajterrell.com/sitemap.xml

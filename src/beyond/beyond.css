@@ -1,0 +1,133 @@
+.beyond{--gold:#f2d39a;--aqua:#82efe1;--rule:#adc3ff38;background:#050916;color:#faf8ef;min-height:100svh;font:16px/1.5 Arial,sans-serif;overflow:clip}
+.beyond :is(header,footer,nav,.bxlinks,.bxtabs,.target,.sighead,.proposal,.voice){display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.beyond :is(header,footer,.sighead,.proposal){justify-content:space-between}
+.beyond header,.beyond footer,.beyond main{margin:auto;width:min(90%,1480px)}
+.beyond header,.beyond footer{padding:22px 0;border-bottom:1px solid var(--rule);position:relative;z-index:2}
+.beyond :is(a,button,select){color:inherit;background:none;text-decoration:none;padding:0;cursor:pointer;min-height:44px;font:inherit;border:none}
+.beyond :is(button,a):hover{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.beyond :focus-visible{outline:3px solid var(--aqua);outline-offset:4px}
+.beyond header>a,.beyond footer>a{display:flex;align-items:center;gap:14px}
+.beyond header>a{font:26px Georgia;letter-spacing:-1px}
+.beyond header img{width:36px;height:55px;object-fit:cover;mix-blend-mode:lighten}
+.beyond header span{display:block;letter-spacing:0;font:14px Arial;margin-top:4px;color:#c2ccdf}
+.beyond footer{border-top:1px solid var(--rule);border-bottom:0;font-size:15px}
+.beyond footer img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.beyond nav button:last-child,.beyond .proposal button:first-child{color:var(--gold);padding:10px 18px;border:1px solid #f2d39a99;border-radius:30px}
+.beyond small,.beyond figcaption{font:12px/1.6 monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.beyond h1,.beyond h2{font:400 clamp(48px,5.8vw,100px)/.99 Georgia;letter-spacing:-.055em;margin:18px 0 30px}
+.beyond h2{font-size:clamp(32px,3vw,52px)}
+.beyond p{color:#c4cde0;font-size:18px}
+.beyond .bxlinks,.beyond [aria-current]{color:var(--gold)}
+.beyond [aria-current]{text-decoration:underline}
+.beyond .bxtabs button{color:#c4cde0}
+.beyond .bxtabs [aria-pressed=true]{color:var(--aqua);border-bottom:1px solid}
+.beyond main{padding:46px 0 56px}
+.beyond dialog{color:white;background:#0c152b;width:min(92%,580px);border:1px solid var(--rule);padding:25px;max-height:86svh;overflow-wrap:anywhere}
+.beyond dialog::backdrop{background:#020514dd}
+.beyond dialog img{width:100%}
+.beyond dialog a{color:var(--gold)}
+.beyond .bxrow{display:block;width:100%;border-top:1px solid var(--rule);text-align:left;padding:10px 0}
+.parallax{text-align:center;isolation:isolate}
+.beyond .parallax :is(.bxtabs,.bxlinks,.target){justify-content:center}
+.parallax .orbit{position:relative;height:clamp(390px,48vh,680px);max-width:1250px;margin:auto}
+.orbit .nebula{width:112%;height:148%;position:absolute;inset:-25% -6%;opacity:.58;transform:rotate(11deg);mask-image:radial-gradient(ellipse,black 30%,transparent 70%);pointer-events:none;z-index:-1}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.beyond .satellite{position:absolute;width:26%;max-width:370px;transition:transform .65s,left .65s,top .65s}
+.beyond .satellite img{width:100%;display:block;aspect-ratio:1.8;object-fit:cover;object-position:top;border-radius:7px;border:1px solid #ddd9;box-shadow:0 12px 44px #000c}
+.beyond .satellite span{font:22px Georgia;text-shadow:0 1px 6px black;display:block;margin-top:8px}
+.beyond .satellite[aria-pressed=true] img{border-color:var(--gold);box-shadow:0 0 44px #ffe59536}
+.satellite[aria-pressed=true] span{visibility:hidden}
+.beyond .target button:not(.focus){font-size:22px;border-radius:50%;border:1px solid #b2a994;width:48px;height:48px}
+.beyond .focus{font:32px Georgia}
+.beyond .focus span{font:16px Arial;color:var(--gold)}
+.parallax p{margin:12px auto;max-width:55ch}
+.beyond select{color-scheme:dark;background:#080f21;color:white;border-bottom:1px solid var(--rule);padding:4px 22px 4px 0;max-width:100%}
+.signal h1{font-size:clamp(48px,5.2vw,94px)}
+.circuit{position:relative;height:320px;background:radial-gradient(ellipse,#0c2c42,transparent 70%);margin:12px 0}
+.circuit:before{content:"";position:absolute;inset:0;background:radial-gradient(#88cdf335 .8px,transparent 1px) 0 0/17px 17px}
+.circuit svg{position:absolute;width:100%;height:100%;fill:none;stroke:#627496;stroke-width:1.4}
+.circuit .lit{stroke:var(--aqua);stroke-dasharray:12 5;stroke-width:2.5;animation:bxflow 4s linear 1;filter:drop-shadow(0 0 5px #3cecff)}
+@keyframes bxflow{to{stroke-dashoffset:-204}}
+.beyond .circuit button{position:absolute;top:50%;left:9%;transform:translate(-50%,-50%);border:1px solid #6f7a93;background:#080e21;border-radius:50%;aspect-ratio:1;width:clamp(120px,10.7vw,150px);box-shadow:0 0 0 6px #0b1529,0 0 0 7px var(--rule)}
+.beyond .circuit .on{border-color:var(--aqua)}
+.beyond .circuit [aria-pressed=true]{color:var(--gold);border-color:var(--gold);box-shadow:0 0 46px #f2d39a55,0 0 0 7px #f2d39a44}
+.circuit button:nth-of-type(2){left:33%}
+.circuit button:nth-of-type(3){left:61%;top:21%}
+.circuit button:nth-of-type(4){left:61%;top:79%}
+.circuit button:nth-of-type(5){left:91%}
+.circuit span{display:block;font:12px monospace;color:#c6d5ef;margin-top:5px}
+.readout{display:grid;grid-template-columns:19% 1fr auto;align-items:center;gap:4%;border-block:1px solid var(--rule);padding:24px 0}
+.readout img{width:100%;display:block}
+.readout p{max-width:58ch;margin:8px 0}
+.beyond .readout button{color:var(--aqua)}
+.readout .bxlinks{flex-direction:column;gap:4px}
+.beyond .bxnote{font-size:14px}
+.duet{display:grid;grid-template-columns:40% 55%;gap:0 5%;align-items:center}
+.duet h1 em{color:var(--gold)}
+.duet p{max-width:40ch}
+.duet figure{margin:0;text-align:center}
+.duet svg{display:block;width:100%;max-height:65vh}
+.duet figcaption{margin:18px 0}
+.beyond .voice{flex-wrap:nowrap;gap:16px;padding:12px 0}
+.voice img{width:86px;aspect-ratio:1.4;object-fit:cover;display:block}
+.voice label{color:var(--aqua);font-size:14px;min-width:0;flex:1}
+.voice select{display:block;width:100%;font-size:18px}
+.phase{display:flex;align-items:center;gap:20px;margin-top:14px}
+.phase input{flex:1;min-width:70px;height:36px;accent-color:var(--gold)}
+.proposal{grid-column:1/-1;margin-top:32px;padding-top:22px;border-top:1px solid var(--rule)}
+.proposal h2{max-width:30ch;margin:0}
+@media(max-width:900px){
+.beyond header,.beyond footer{justify-content:center;gap:10px}
+.beyond .bxtabs{gap:4px 16px}
+.beyond .satellite{width:35%}
+.duet{grid-template-columns:100%}
+.duet figure{margin-top:24px}
+.readout{grid-template-columns:26% 1fr}
+.readout .bxlinks{grid-column:1/-1;flex-direction:row;gap:18px}
+}
+@media(max-width:650px){
+.beyond header{padding:14px 0}
+.beyond header>a{font-size:23px}
+.beyond header span{font-size:12px}
+.beyond nav,.beyond .bxlinks{gap:14px;font-size:14px}
+.beyond nav button:last-child{padding:6px 10px}
+.beyond main{padding:26px 0}
+.beyond .bxtabs button{font-size:14px}
+.beyond .orbit{height:330px}
+.beyond .satellite{width:43%}
+.beyond .satellite span{font-size:20px}
+.beyond .satellite[aria-pressed=true]{width:61%}
+.beyond .target{gap:6px;flex-wrap:nowrap}
+.beyond .target .focus{font-size:22px;flex:1}
+.beyond .focus span{display:block}
+.beyond .sighead{gap:12px}
+.beyond .circuit{height:410px;background:radial-gradient(ellipse,#0c2c42,transparent 76%)}
+.circuit svg{width:410px;height:90vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg) scaleY(-1)}
+.beyond .circuit button:nth-child(n){width:94px;font-size:13px;left:50%;top:10%;border-radius:30px;aspect-ratio:1.42}
+.beyond .circuit button:nth-of-type(2){top:34%}
+.beyond .circuit button:nth-of-type(3){left:21%;top:61%}
+.beyond .circuit button:nth-of-type(4){left:79%;top:61%}
+.beyond .circuit button:nth-of-type(5){top:90%}
+.circuit span{font-size:11px}
+.readout{display:flex;flex-direction:column;align-items:start;gap:10px}
+.readout img{width:130px}
+.beyond .voice img{width:60px}
+.beyond .voice select{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.beyond *{transition:none!important;animation:none!important}}
+.beyond .satellite:not([aria-pressed=true]){width:23%}
+.beyond .satellite img{pointer-events:none}
+@media(max-width:900px){
+.beyond .orbit{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14px;margin:24px 0;height:auto;padding:10px 0}
+.beyond .orbit .satellite:nth-child(n){position:relative;top:auto!important;left:auto!important;transform:none!important;width:100%;max-width:260px;justify-self:center;align-self:start;order:var(--slot);transition:none}
+.beyond .orbit .satellite[aria-pressed=true]{grid-column:1/-1;max-width:330px;width:78%}
+.beyond .orbit .satellite[aria-pressed=true] span{display:none}
+.beyond .orbit .satellite span{font:15px/1.25 Arial;margin-top:5px}
+.beyond .orbit[data-size="2"] .satellite{grid-column:1/-1}
+.beyond .orbit .nebula{opacity:.32}
+.beyond .orbit svg,.beyond .orbit .nebula{z-index:-1}
+.beyond .parallax .target{position:relative}
+.duet figure{grid-row:1}
+.duet figure svg{max-height:38vh}
+.duet figure figcaption{font-size:10px}
+}

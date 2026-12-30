@@ -576,17 +576,16 @@ export const caseStudies = {
       "PinkertonWilliams.org gives Pinkerton Williams DAV Chapter 18 in Augusta, Georgia, a dependable online home for events, meeting details, office information, and contact.",
     sections: [
       {
-        title: "From class project to community resource",
+        title: "A dependable resource for the chapter",
         paragraphs: [
-          "I created PinkertonWilliams.org in 2016 as my final project for a college Web Design class. When the class ended, I kept working on it because the site had become useful to a real organization.",
-          "What began as a college Web Design final project became the chapter’s first and only website—and an active community resource I have maintained and modernized since 2016.",
+          "A change to a meeting time can affect a veteran’s plans for the day. I maintain the chapter’s first and only website as a volunteer so members can check the details before they travel.",
         ],
       },
       {
         title: "My role",
         paragraphs: [
           "I organize the chapter’s public information, maintain meeting and office details, support event communication, preserve information about previous events, and maintain its form and direct email options.",
-          "I also continue reviewing content, improving navigation and presentation, and modernizing the technology as my development skills and web standards evolve.",
+          "I also continue reviewing content, improving navigation and presentation, and modernizing the technology as web standards evolve.",
         ],
       },
       {
@@ -599,9 +598,9 @@ export const caseStudies = {
     ],
     decisions: [
       {
-        title: "Continue beyond the assignment",
-        context: "The website began as a college Web Design final project.",
-        decision: "Keep it active and continue developing it after the course.",
+        title: "Plan for ongoing maintenance",
+        context: "I built the site in 2016 as a college Web Design final project.",
+        decision: "Keep the information current as the chapter’s schedule changes.",
         reason: "The chapter benefited from a real online home with practical community value.",
         tradeoff: "A volunteer website creates continuing responsibilities without the structure of a paid engagement.",
       },
@@ -644,15 +643,13 @@ export const caseStudies = {
       "Current React and Vite implementation",
     ],
     lessons: [
-      "A class project can become a lasting online resource.",
+      "Make the next meeting easy to find, even when the event archive grows.",
       "Maintenance is part of development, not work that begins after it.",
       "Volunteer work still carries professional responsibility.",
       "Community websites benefit from direct paths and limited complexity.",
     ],
     next:
       "I will continue maintaining current information, improving accessibility and mobile usability, organizing event history, refining contact paths, and making recurring updates easier to manage.",
-    quote:
-      "Finishing the class did not end the project. The website had become useful to a real organization, so I chose to keep supporting it.",
   },
 };
 

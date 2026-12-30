@@ -1,0 +1,52 @@
+.flagship .jump,.flagship .carry{display:inline-flex;align-items:center;color:var(--aqua);margin-top:18px}
+.flagship .chart img,.flagship .dial{transition:transform 1s ease}
+.flagship .chart[data-lens="1"] img{transform:rotate(21deg) scale(1.1)}
+.flagship .chart[data-lens="2"] img{transform:rotate(-25deg)}
+.flagship .chart[data-lens="3"] img{transform:rotate(48deg) scale(.9)}
+.flagship .chart[data-lens="4"] img{transform:rotate(-46deg) scale(1.15)}
+.flagship .chart:not([data-lens="0"]) .dial{transform:rotate(18deg)}
+.flagship .point[aria-current=true]:before{background:#9ff;box-shadow:0 0 0 5px #006878,0 0 0 7px #9efcff,0 0 24px 8px #039ccc}
+.flagship .filters{gap:4px 20px}
+.flagship .feature{animation:arrival .55s ease-out}
+@keyframes arrival{from{transform:scale(.96);opacity:.5}}
+.flagship .laboratory{text-align:center;padding:60px 6%;background:radial-gradient(ellipse,#102739,transparent 67%)}
+.flagship h3{margin:22px auto}
+.flagship .laboratory p{margin:12px auto;max-width:56ch}
+.flagship .switcher,.flagship figcaption:not(.founder figcaption){display:flex;justify-content:center;gap:24px}
+.flagship .switcher [aria-pressed=true],.flagship .laboratory>button{color:var(--aqua)}
+.flagship .routing{position:relative;width:min(100%,1200px);height:325px;margin:20px auto}
+.routing svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#646e88;stroke-width:1.3}
+.routing .beam{stroke:var(--aqua);stroke-width:2;stroke-dasharray:13 5;animation:travel 3s linear;filter:drop-shadow(0 0 4px #008aff)}
+@keyframes travel{to{stroke-dashoffset:-180}}
+.flagship .routing button{position:absolute;top:50%;left:9%;transform:translate(-50%,-50%);width:clamp(115px,11vw,144px);aspect-ratio:1;background:#080d1e;border-radius:50%;border:1px solid #697e94;box-shadow:0 0 0 6px #080d1e,0 0 0 7px var(--rule)}
+.flagship .routing .active{border-color:var(--aqua)}
+.flagship .routing [aria-pressed=true]{color:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px #f2d39a36,0 0 50px #efb44755}
+.routing button:nth-of-type(2){left:33%}
+.routing button:nth-of-type(3){left:61%;top:21%}
+.routing button:nth-of-type(4){left:61%;top:79%}
+.routing button:nth-of-type(5){left:91%}
+.routing span{display:block;color:#c4cde0;font:12px monospace;margin-top:6px}
+.flagship .genesis{display:grid;grid-template-columns:47% 46%;align-items:center;gap:7%;padding:65px 7%;border-block:1px solid var(--rule);background:radial-gradient(ellipse at 78% 44%,#152843,transparent 52%)}
+.flagship .genesis h2{font-size:clamp(46px,5.2vw,86px)}
+.flagship .genesis h3{font-size:clamp(26px,2.5vw,44px);line-height:1.12}
+.genesis figure{margin:0;text-align:center}
+.genesis img{width:100%;height:auto;display:block;box-shadow:0 20px 55px #0006}
+.genesis figcaption{margin-top:18px;color:var(--gold)}
+.genesis label{display:block;color:var(--aqua);font-size:15px;margin-top:14px}
+.genesis select{display:block;width:100%;color-scheme:dark;color:white;background:#080f21;border:none;font-size:18px;padding:12px 8px;border-bottom:1px solid var(--rule)}
+.genesis .tune{display:flex;align-items:center;gap:20px}
+.genesis input{flex:1;min-width:80px;height:38px;accent-color:var(--gold)}
+.flagship .note{font-size:14px}
+@media(max-width:840px){
+.flagship .genesis{grid-template-columns:100%;gap:30px;padding:44px 6%}
+.genesis figure{max-width:440px;margin:auto}
+.flagship .routing{height:410px}
+.routing svg{width:410px;height:88vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg) scaleY(-1)}
+.flagship .routing button:nth-child(n){width:100px;font-size:14px;left:50%;top:10%;border-radius:32px;aspect-ratio:1.42}
+.flagship .routing button:nth-of-type(2){top:34%}
+.flagship .routing button:nth-of-type(3){left:21%;top:61%}
+.flagship .routing button:nth-of-type(4){left:79%;top:61%}
+.flagship .routing button:nth-of-type(5){top:90%}
+.flagship .filters{gap:0 16px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.flagship *{transition:none!important;animation:none!important}}
