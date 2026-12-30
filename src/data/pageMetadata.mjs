@@ -1,5 +1,5 @@
-const origin = "https://pamelajterrell.com";
-const portrait = "/PJT2.jpg";
+const origin = "https://www.pamelajterrell.com";
+const portrait = "/pamela-hero-portrait2.jpg";
 
 export const stabileBrandArtwork = {
   src: "/images/stabile-usa-brand.png",
@@ -16,12 +16,25 @@ export const nightListenerArtwork = {
 };
 
 export const pages = {
-  "/": ["Independent Web Developer in Augusta, GA", "Pamela J. Terrell builds small-business websites and custom web applications, with design, launch, and ongoing support. Based near Augusta, Georgia."],
-  "/work-with-me": ["Website and Web Application Services", "Request a quote for a business website, redesign, custom web app, maintenance, or integration. Work with Pamela J. Terrell in Augusta or remotely."],
+  "/": ["Innovation, engineered. Founder & Full-Stack Product Developer", "Pamela J. Terrell transforms original ideas into purposeful technology through imagination, design and engineering. Explore her products and computational sculpture."],
+  "/work-with-me": ["Discuss Your Vision", "Commission a website, membership platform, mobile experience or full-stack application with Pamela J. Terrell, from product definition through launch and refinement."],
+  "/about": ["Vision & Philosophy", "Explore how Pamela J. Terrell uses imagination, mathematics, design and engineering to turn open questions into purposeful digital products."],
+  "/collaborate": ["Collaborate", "Share an original idea, a research question or a creative experiment with Pamela J. Terrell."],
+  "/experiments": ["Experiments", "Trace a design choice through Signal Path, combine ideas in the Genesis Engine and explore mathematical art with Pamela J. Terrell."],
+  "/experiments/observatory": ["The Observatory", "Discover connections between thirteen projects in an interactive atlas or browse a text index."],
+  "/experiments/laboratory": ["The Laboratory", "Follow five product decisions through Signal Path, an interactive engineering walkthrough."],
+  "/experiments/genesis": ["Genesis Engine", "Pair two creations and save a reproducible Discovery Record with original harmonic artwork."],
+  "/sculpture": ["Computational Sculpture", "Explore Emergence, Convergence, Continuum and Possibility, four digital sculptures drawn with mathematics and code."],
+  "/projects/vinopairings": ["VinoPairings","Find a wine by dish or explore a more specific pairing question with Viv, the AI sommelier in this Next.js guide."],
+  "/projects/get-va-buddy": ["Get VA Buddy","A simple route to printable VA forms for veterans and their families."],
+  "/projects/big-pace-barbershop-beauty-salon-2": ["Big Pace Barbershop & Beauty Salon 2","A local business website connecting visitors with the storefront, directions and appointment inquiries."],
+  "/projects/cosmic-zodiac-astrology": ["Cosmic Zodiac Astrology","Explore a date-driven interface for navigating astrological symbolism."],
+  "/projects/psychological-manipulation": ["Psychological Manipulation","A topic directory for readers exploring influence and behavioral patterns."],
+  "/projects/redlipsticks-com": ["RedLipsticks.com","An editorial website exploring red lipstick, personal style and confidence."],
   "/web-development-augusta-ga": ["Web Development for Augusta Businesses", "Independent web design and development for Augusta-area businesses and organizations. Explore responsive websites, modern redesigns, and custom React applications."],
-  "/projects": ["Web Development Portfolio", "Explore Pamela J. Terrell’s websites and web applications, including membership platforms, consumer tools, and a community website maintained since 2016."],
+  "/projects": ["My Work", "Explore Crime Recordings and twelve more creations by Pamela J. Terrell, from membership platforms to interactive learning and mobile apps."],
   "/stabile-usa": ["About Stabile USA", "Learn about Stabile USA, Pamela J. Terrell’s independent digital media brand for creative products, storytelling, and useful digital tools.", stabileBrandArtwork.src, stabileBrandArtwork.alt],
-  "/projects/crime-recordings": ["Crime Recordings Case Study", "How Pamela J. Terrell built a public-records archive with structured publishing tools, media storage, and subscriber access.", "crime-recordings-preview.jpg"],
+  "/projects/crime-recordings": ["Crime Recordings Case Study", "Inside Crime Recordings, the public-records archive Pamela J. Terrell designs and operates with structured publishing, media storage and member access.", "crime-recordings-preview.jpg"],
   "/projects/night-listener": ["Night Listener Case Study", "How Pamela J. Terrell created an audio storytelling platform with a listening experience, memberships, and story submissions.", nightListenerArtwork.src, nightListenerArtwork.alt],
   "/projects/wyrmfern-hall": ["Wyrmfern Hall Case Study", "How Pamela J. Terrell turned a vision presented to her into Wyrmfern Hall, an educational preview with four age-based schools and an interactive Lantern Vault.", "/Wyrmfern%20Hall%20Fantasy%20Academy%20Crest.png", "Wyrmfern Hall Fantasy Academy crest"],
   "/projects/medicare-before-you-switch": ["Medicare Before You Switch Case Study", "How Pamela J. Terrell combined consumer education with a Medicare website verification tool and clear explanations of its checks.", "medicare-before-you-switch.jpg"],
@@ -40,7 +53,7 @@ export function getPageMetadata(pathname, imageUrl) {
     description,
     canonical: page ? origin + path : null,
     image: new URL(image || portrait, origin).href,
-    imageAlt: image ? socialImageAlt ?? label.replace(/ Case Study$/, "") + " project screenshot" : "Pamela J. Terrell, independent web developer",
+    imageAlt: image ? socialImageAlt ?? label.replace(/ Case Study$/, "") + " project screenshot" : "Pamela J. Terrell, founder and full-stack product developer",
     robots: page ? "index,follow" : "noindex,follow",
   };
 }

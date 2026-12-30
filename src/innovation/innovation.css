@@ -1,0 +1,136 @@
+.innovation{--ink:#161f22;--paper:#f6f4ee;--accent:#005e63;--rule:#1b272932;background:var(--paper);color:var(--ink);font:16px/1.5 "Helvetica Neue",Arial,sans-serif;min-height:100svh;overflow:clip}
+.innovation :is(p,h1,h2){margin:0}
+.innovation :is(a,button){background:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45em;color:inherit;border:0;font:inherit;min-height:44px;text-decoration:none;padding:0}
+.innovation :is(button,a):hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.innovation :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.innovation :where(nav,header,footer,.byline){display:flex;align-items:center;gap:clamp(18px,2.6vw,48px)}
+.innovation :is(header,footer){justify-content:space-between}
+.innovation nav{font-weight:500}
+.innovation .flame{display:grid;place-items:center;width:38px;height:56px;flex:none;position:relative}
+.innovation .flame img{width:94px;height:auto;position:absolute;max-width:none;filter:url(#flame-alpha)}
+.innovation .inText{font-size:clamp(18px,1.43vw,25px);line-height:1.52;max-width:38ch;text-wrap:pretty}
+.innovation .inWork{gap:26px;font-weight:550;font-size:17px;margin-top:36px;padding:7px 0;border-bottom:1px solid}
+.innovation .inWork span{font:25px/1 Arial;transition:transform .35s}
+.innovation .inWork:hover{text-decoration:none}
+.innovation .inWork:hover span{transform:translateX(6px)}
+.innovation footer{font-size:15px}
+.innovation dialog{background:var(--paper);color:inherit;border:1px solid var(--rule);width:min(93%,560px);max-height:88svh;padding:clamp(22px,4vw,52px);overflow-wrap:anywhere}
+.innovation dialog::backdrop{background:#09121ec4}
+.innovation .inClose{display:block;margin-left:auto}
+.innovation dialog h2{font:normal 40px/1.05 Georgia;letter-spacing:-.04em;margin:14px 0}
+.innovation dialog p{margin:18px 0}
+.innovation dialog a{display:flex;border-top:1px solid var(--rule);padding:10px 0;color:var(--accent)}
+.innovation dialog small{text-transform:uppercase;letter-spacing:.16em}
+.executive main{display:grid;grid-template-columns:45% 55%;min-height:100svh}
+.executive .plate{position:relative}
+.executive .inPortrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.executive .folio{display:flex;flex-direction:column;padding:0 10%}
+.executive header{padding:3.4vh 0;border-bottom:1px solid var(--rule)}
+.executive section{margin:auto 0;padding:6vh 0}
+.executive h1{font:400 clamp(84px,9.25vw,184px)/.87 "Times New Roman",Times,serif;letter-spacing:-.061em;margin-left:-.035em}
+.executive .inRole{font:italic clamp(21px,1.85vw,36px)/1.3 Georgia,serif;letter-spacing:-.026em;color:var(--accent);margin:28px 0 36px}
+.executive .inText{color:#38474b}
+.executive .inWork{color:var(--accent)}
+.executive footer{border-top:1px solid var(--rule);padding:2vh 0}
+.executive footer a{font-weight:600}
+.form{--paper:#0b0d10;--ink:#f7f8f8;--accent:#65dfd3;--rule:#ffffff36}
+.form main,.future main{width:min(89%,1650px);margin:auto;min-height:100svh;display:flex;flex-direction:column}
+.form header,.future header{padding:3vh 0}
+.form .byline{gap:16px;font-size:22px;font-weight:500;letter-spacing:-.04em}
+.form .byline p{font:15px/1.5 Arial;letter-spacing:0;color:#c3c9cd}
+.form nav button:last-child{border:1px solid #ffffff75;border-radius:40px;padding:10px 21px}
+.form section{display:grid;grid-template-columns:48% 52%;align-items:center;margin:auto 0;padding:28px 0}
+.form .statement{position:relative;z-index:1}
+.form h1{font:500 min(7vw,136px)/1.03 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.065em}
+.form h1 em{font:italic 1.14em/.95 "Times New Roman",Times,serif;letter-spacing:-.061em;color:#94e7de}
+.form .inText{color:#ced4d9;margin-top:34px}
+.form .inWork{border:0;border-radius:36px;background:#f1f4f4;color:#10171a;padding:14px 24px}
+.form .inWork:hover{background:var(--accent);color:#061421}
+.form .sculpture{width:110%;margin-left:-4%;max-height:66vh;animation:refract 4.5s cubic-bezier(.12,.52,.19,1) both}
+@keyframes refract{from{transform:rotate(-6deg) scale(.95)}to{transform:rotate(0) scale(1)}}
+.form footer{border-top:1px solid var(--rule);padding:22px 0}
+.form footer .byline{font-size:18px}
+.form .inPortrait{width:78px;height:88px;object-fit:cover;object-position:center 15%}
+.form footer button{color:var(--accent)}
+.future{--paper:#f0f2f5;--accent:#1239bf;--ink:#101623}
+.future header{justify-content:flex-start;border-bottom:2px solid}
+.future header p{font-size:18px;font-weight:550;letter-spacing:-.025em}
+.future nav{margin-left:auto}
+.future h1{font:600 min(12.6vw,230px)/1.03 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.061em;white-space:nowrap;margin:.06em 0 .14em -.045em}
+.future section{display:grid;grid-template-columns:43% 31% 26%;align-items:stretch;flex:1;min-height:420px}
+.future .manifesto{padding:clamp(28px,3.3vw,66px);background:#1038bd;color:white;display:flex;align-items:start;flex-direction:column;justify-content:space-between}
+.future h2{font:500 clamp(42px,4.3vw,88px)/1.01 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.065em}
+.future .inText{margin:32px 0;max-width:35ch;font-size:clamp(17px,1.36vw,24px)}
+.future .inWork{margin-top:0}
+.future .inWork:hover{color:#b3fff6}
+.future .inPortrait{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 17%}
+.future .fold{position:relative;overflow:hidden;background:#cbd4e3;isolation:isolate}
+.future .fold i{position:absolute;inset:-14% -12%;background:linear-gradient(120deg,#fdffff 14%,#d5dce8 45%,#94a0b9 64%,#22354d 87%);transform-origin:82% 86%;transform:rotate(calc(var(--step)*5.5deg)) translateY(calc(var(--step)*-4.5%));box-shadow:0 10px 20px #00153854}
+.future .fold i:last-child{background:linear-gradient(150deg,#00c6bf,#1540bd)}
+.future footer{padding:19px 0;font-weight:500}
+@media(max-width:1000px){
+.executive .folio{padding:0 7%}
+.executive main{grid-template-columns:43% 57%}
+.executive h1{font-size:10vw}
+.form .byline{font-size:20px}
+.form nav,.future nav{font-size:15px}
+.future section{grid-template-columns:52% 48%;grid-template-rows:auto 130px}
+.future .fold{grid-column:1/-1}
+.future .fold i{inset:-120% -5%;transform-origin:60% 75%;transform:rotate(calc(var(--step)*6deg)) translateY(calc(var(--step)*-7%))}
+}
+@media(max-width:850px) and (orientation:portrait),(max-width:700px){
+.executive main{display:flex;flex-direction:column;padding:0 6%}
+.executive .folio{display:contents}
+.executive header{order:-2;padding:15px 0;border:none}
+.executive .plate{height:clamp(300px,45svh,560px);order:-1}
+.executive .inPortrait{object-position:center 7%}
+.executive section{padding:32px 0}
+.executive h1{font-size:clamp(52px,11vw,98px);line-height:1}
+.executive h1 br{display:none}
+.executive .inRole{margin:12px 0 18px}
+.form section{display:flex;flex-direction:column-reverse;align-items:flex-start;padding-top:0}
+.form .sculpture{width:100%;margin:0 auto 10px;max-height:37svh}
+.form h1{font-size:clamp(54px,11vw,94px)}
+.form .inText{max-width:45ch;margin-top:18px}
+}
+@media(max-width:700px){
+.innovation header,.innovation footer{gap:10px}
+.innovation nav{gap:18px;font-size:15px}
+.innovation .flame{width:28px;height:44px}
+.innovation .flame img{width:75px}
+.innovation .inText{font-size:17px}
+.innovation .inWork{font-size:16px;margin-top:22px}
+.innovation footer{font-size:13px;flex-wrap:wrap}
+.form header{display:block;padding:18px 0}
+.form .byline p{font-size:13px}
+.form .byline{gap:12px}
+.form nav{border-top:1px solid var(--rule);margin-top:14px;justify-content:space-between}
+.form nav button:last-child{padding:0;border:0}
+.form .sculpture{max-height:29svh}
+.form footer{flex-wrap:wrap}
+.form .inPortrait{width:72px;height:80px}
+.future header{display:grid;grid-template-columns:auto 1fr;padding:12px 0 0}
+.future header p{font-size:15px}
+.future nav{grid-column:1/-1;justify-content:space-between;margin:0}
+.future section{grid-template-columns:65% 35%;grid-template-rows:clamp(230px,74vw,400px) auto}
+.future .fold{grid-row:1;grid-column:2}
+.future .manifesto{grid-row:2;grid-column:1/-1}
+.future .fold i{inset:-14% -12%;transform:rotate(calc(var(--step)*5.5deg)) translateY(calc(var(--step)*-4.5%))}
+.future h1{margin-block:18px;font-size:12.3vw}
+.future .inText{margin:18px 0 0}
+}
+@media(prefers-reduced-motion:reduce){
+.innovation *{animation:none!important;transition:none!important}
+}
+
+.innovation nav button{white-space:nowrap}
+@media(max-width:700px){
+  .future footer{gap:0}
+  .future footer span{font-size:12px}
+  .executive .inRole{font-size:clamp(16px,4.65vw,21px)}
+  .form header{padding-bottom:0}
+  .form .byline p{font-size:clamp(11px,3.32vw,14px)}
+}
+@media(min-width:701px) and (max-width:1000px){
+  .future .inPortrait{object-position:50% 12%}
+}

@@ -338,10 +338,10 @@ test("Stabile USA uses the landscape artwork and retains its website link and sh
     .toContain("Stories that inspire. Solutions that endure.");
   expect(hero.querySelector('a[href="https://stabileusa.com"]').target).toBe("_blank");
   expect(document.head.querySelector('link[rel="canonical"]').href)
-    .toBe("https://pamelajterrell.com/stabile-usa");
+    .toBe("https://www.pamelajterrell.com/stabile-usa");
   for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
     expect(document.head.querySelector(selector).content)
-      .toBe(`https://pamelajterrell.com${imagePath}`);
+      .toBe(`https://www.pamelajterrell.com${imagePath}`);
   }
   expect(document.head.querySelector('meta[property="og:image:alt"]').content)
     .toBe(artwork.alt);
@@ -586,7 +586,7 @@ test("Night Listener uses the new artwork in the case study and social metadata"
   expect(view.container.querySelector(".projectIndex").textContent).toBe("02");
   expect(artwork.getAttribute("src")).toBe(imagePath);
   for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
-    expect(document.head.querySelector(selector).content).toBe(`https://pamelajterrell.com${imagePath}`);
+    expect(document.head.querySelector(selector).content).toBe(`https://www.pamelajterrell.com${imagePath}`);
   }
   expect(document.head.querySelector('meta[property="og:image:alt"]').content).toBe(artwork.alt);
 
@@ -623,12 +623,12 @@ test("opens the Wyrmfern Hall case study from the homepage Switchboard", () => {
   expect(document.head.querySelector('meta[name="description"]').content)
     .toContain("turned a vision presented to her into Wyrmfern Hall");
   expect(document.head.querySelector('link[rel="canonical"]').href)
-    .toBe("https://pamelajterrell.com/projects/wyrmfern-hall");
+    .toBe("https://www.pamelajterrell.com/projects/wyrmfern-hall");
   expect(document.head.querySelector('meta[property="og:url"]').content)
-    .toBe("https://pamelajterrell.com/projects/wyrmfern-hall");
+    .toBe("https://www.pamelajterrell.com/projects/wyrmfern-hall");
   for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
     expect(document.head.querySelector(selector).content)
-      .toBe("https://pamelajterrell.com/Wyrmfern%20Hall%20Fantasy%20Academy%20Crest.png");
+      .toBe("https://www.pamelajterrell.com/Wyrmfern%20Hall%20Fantasy%20Academy%20Crest.png");
   }
   expect(document.head.querySelector('meta[property="og:image:alt"]').content)
     .toBe("Wyrmfern Hall Fantasy Academy crest");
@@ -1080,7 +1080,7 @@ test.each(
 
     expect(document.title).toContain(`${name} Case Study`);
     expect(document.head.querySelector('link[rel="canonical"]').href)
-      .toBe(`https://pamelajterrell.com/projects/${slug}`);
+      .toBe(`https://www.pamelajterrell.com/projects/${slug}`);
     expect(view.container.querySelector('main a[href="/work-with-me"]')).not.toBeNull();
 
     view.cleanup();

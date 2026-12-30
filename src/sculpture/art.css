@@ -1,0 +1,61 @@
+.signaturePiece{width:108%;margin:0 0 0 -2%;position:relative}
+.signaturePiece .emergence{position:relative;width:100%;aspect-ratio:680/710;max-height:clamp(440px,55svh,762px)}
+.signature .signaturePiece figcaption{text-align:center;margin-top:-4px}
+.signature .signaturePiece a{color:#afbdc5;font:italic 17px Georgia,serif}
+.signature .signaturePiece a:hover{color:var(--accent)}
+.signaturePiece a span{font:14px Arial}
+@media(prefers-reduced-motion:no-preference){
+  .signaturePiece .veil{transform-origin:center;animation:settle 4.8s cubic-bezier(.22,.58,.29,1) backwards}
+  .signaturePiece .layer0{--angle:-3deg;--shift:-7px}
+  .signaturePiece .layer1{--angle:-1deg;--shift:-2px}
+  .signaturePiece .layer2{--angle:2deg;--shift:5px}
+}
+@keyframes settle{from{transform:translateX(var(--shift)) rotate(var(--angle))}to{transform:translateX(0) rotate(0)}}
+.studies{--paper:#0b0d10;--ink:#f4f6f7;--accent:#8ae4d9;--rule:#ffffff32;padding:0 6vw 5vh}
+.studies header,.studyTop,.studyTop>div{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.studies header{padding:22px 0;border-bottom:1px solid var(--rule)}
+.studies header>a:first-child{font-size:24px;letter-spacing:-.035em}
+.studyTop{margin:36px auto 0}
+.studies h1{font-size:clamp(28px,3vw,56px);letter-spacing:-.05em;font-weight:450}
+.studies [aria-pressed=true]{color:var(--accent);border-bottom:1px solid}
+.studies .single{display:grid;grid-template-columns:54% 40%;gap:6%;align-items:center}
+.studies svg:not([width]){display:block;width:100%;max-height:72svh}
+.studies h2{font:clamp(39px,4vw,78px)/1.1 "Times New Roman",serif;letter-spacing:-.04em}
+.studies em{color:var(--accent);white-space:nowrap}
+.studies .single p{color:#c5cdd3;font-size:18px;max-width:40ch;margin-top:16px}
+.studies .single .intent{font:italic 23px Georgia,serif;color:white}
+.studyIndex{border-top:1px solid var(--rule);margin-top:32px;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.allWorks{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;margin-top:8vh}
+.studies .allWorks button{display:block;text-align:center;min-width:0}
+.allWorks figure{margin:0;text-align:center}
+.allWorks span,.allWorks figcaption{display:block;margin-top:18px}
+.studies .pair{grid-template-columns:1fr 1fr;margin-top:30px}
+.studies .pair svg:not([width]){max-height:60svh}
+@media(max-width:1000px){
+  .signaturePiece{width:105%}
+  .allWorks{grid-template-columns:1fr 1fr;margin-top:32px}
+  .studies .single{grid-template-columns:48% 50%;gap:2%;margin-top:44px}
+  .studyIndex{font-size:14px}
+}
+@media(max-width:750px){
+  .studies header{padding:12px 0;gap:6px}
+  .studies header>a:first-child{font-size:17px}
+  .studies header>a:last-child{font-size:13px}
+  .studies .flame{width:22px}
+  .studies .flame img{width:56px}
+  .studyTop,.studyTop>div{gap:12px;font-size:14px}
+  .studyTop{margin-top:20px}
+  .studies .single{grid-template-columns:100%;gap:22px;margin-top:14px}
+  .studies svg:not([width]){max-height:38svh}
+  .studies .single p{font-size:16px}
+  .allWorks,.studies .pair{gap:28px 10px;font-size:14px}
+  .studies .pair{grid-template-columns:1fr}
+  .studies .pair svg:not([width]){max-height:32svh}
+}
+@media(max-width:650px){
+  .signaturePiece{width:100%;margin:auto}
+  .signaturePiece .emergence{max-height:clamp(165px,24svh,245px)}
+  .signature .signaturePiece a{font-size:15px}
+}
+
+.signaturePiece .veil,.signaturePiece .veil svg{position:absolute;inset:0;width:100%;height:100%}
