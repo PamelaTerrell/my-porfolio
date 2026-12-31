@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { extname } from "node:path";
 import { getPageMetadata, metadataTags, pages } from "../src/data/pageMetadata.mjs";
 
@@ -16,8 +17,16 @@ function renderHead(html, page) {
 }
 
 export default function routeHtml() {
+  const lifeImage = pages["/experiments/emergence-of-life"][2];
+  const preview = new URL("../research/life/release/social.jpg", import.meta.url);
   return {
     name: "portfolio-route-html",
+    configureServer(server) {
+      server.middlewares.use(lifeImage, (_, res) => {
+        res.setHeader("Content-Type", "image/jpeg");
+        res.end(readFileSync(preview));
+      });
+    },
     transformIndexHtml(html, context) {
       if (!context.server) return html;
       const pathname = new URL(context.originalUrl || context.path, "http://localhost").pathname;
@@ -29,6 +38,7 @@ export default function routeHtml() {
     generateBundle: {
       order: "post",
       handler(_, bundle) {
+        this.emitFile({ type: "asset", fileName: lifeImage.slice(1), source: readFileSync(preview) });
         const entry = bundle["index.html"];
         const template = String(entry.source);
         if (!template.includes(marker)) this.error("Portfolio HTML is missing the route metadata marker.");
@@ -47,7 +57,7 @@ export default function routeHtml() {
           else this.emitFile({ type: "asset", fileName: `${path.slice(1)}.html`, source: html });
         }
         this.emitFile({ type: "asset", fileName: "404.html", source: renderHead(template, getPageMetadata("/not-found")) });
-        const urls = Object.keys(pages).map((path) => `  <url><loc>${getPageMetadata(path).canonical}</loc></url>`);
+        const urls = Object.keys(pages).map((path) => `  <url><loc>${getPageMetadata(path, undefined).canonical}</loc></url>`);
         this.emitFile({
           type: "asset",
           fileName: "sitemap.xml",

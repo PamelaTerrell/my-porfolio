@@ -1,0 +1,144 @@
+.site .nature {
+  padding: 30px 0 60px;
+}
+.site .nature h1 {
+  font: normal clamp(44px, 5.6vw, 98px)/1.03 Georgia;
+  letter-spacing: -0.055em;
+  margin: 16px 0 0;
+  color: #eff7fa;
+}
+.site .nature em,
+.site .nature a,
+.nature .settingValue,
+.nature summary {
+  color: #8ae4d9;
+}
+.site .nature .natLead {
+  font: italic clamp(19px, 1.7vw, 30px) Georgia;
+  margin: 10px 0 24px;
+}
+.natMark {
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+  letter-spacing: 0.035em;
+  color: #afc6ca;
+}
+.labGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 4%;
+  align-items: start;
+  border-top: 1px solid #314047;
+  margin-top: 20px;
+  padding-top: 24px;
+}
+.natStage {
+  position: sticky;
+  top: 15px;
+  background: #080c11;
+  border: 1px solid #26333b;
+  padding: 16px;
+}
+.natStage .natMark {
+  display: flex;
+  justify-content: space-between;
+}
+.specimen {
+  position: relative;
+  margin: 12px auto;
+  width: min(93%, 64vh);
+}
+.specimen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+.view2 canvas {
+  cursor: default;
+}
+.view0:after {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  pointer-events: none;
+  border: 1px solid #305058;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    #69989b 0 0.2deg,
+    transparent 0.2deg 3deg
+  );
+  mask: radial-gradient(closest-side, transparent 97%, black 97%);
+}
+.specimen span {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #101922;
+  padding: 8px;
+  font: 14px monospace;
+}
+.natDesk {
+  min-width: 0;
+}
+.site .natDesk fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.site .natDesk h2 {
+  font-size: clamp(32px, 3vw, 55px);
+}
+.natDesk .instruments {
+  margin: 17px 0;
+}
+.site .natDesk .natPlay {
+  background: #91e2d6;
+  color: #091017;
+  min-width: 84px;
+}
+.natDesk label {
+  font-size: 14px;
+  display: block;
+}
+.natDesk .settingValue {
+  float: right;
+}
+.natDesk details {
+  border-top: 1px solid #30414a;
+  margin: 20px 0;
+  padding-top: 14px;
+  overflow-wrap: anywhere;
+}
+.natDesk summary {
+  cursor: pointer;
+}
+.natDesk input[readonly] {
+  width: 100%;
+}
+@media (max-width: 960px) {
+  .labGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .natStage {
+    position: relative;
+    top: auto;
+    padding: 10px;
+  }
+  .specimen {
+    width: min(91%, 50vh);
+  }
+  .site .nature {
+    padding-top: 12px;
+  }
+  .site .patterns button {
+    padding: 6px 9px;
+  }
+  .natMark {
+    font-size: 10px;
+  }
+}

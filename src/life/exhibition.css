@@ -1,0 +1,275 @@
+.site .exhibition {
+  color: #c4d4d8;
+  padding: 18px 0 54px;
+}
+.exhibition a {
+  color: #92e7da;
+  text-decoration: none;
+}
+.exhibition a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.lifeCover,
+.lifePrint {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  margin: 10px 0;
+  background: #050a10;
+  overflow: hidden;
+}
+.coverTitle {
+  position: relative;
+  z-index: 1;
+  padding-left: 7%;
+  pointer-events: none;
+}
+.coverTitle a {
+  pointer-events: auto;
+}
+.exhibition .lifeKicker,
+.lifePaths span,
+.exhibition .livePrint figcaption,
+.site .exhibition .lifeCredit {
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.105em;
+  color: #a5c8cb;
+}
+.site .exhibition h1 {
+  font:
+    normal clamp(46px, 6.9vw, 116px)/0.99 Georgia,
+    serif;
+  letter-spacing: -0.064em;
+  margin: 34px 0 28px;
+  color: #f6f3e9;
+}
+.site .lifeCover h1 {
+  width: max-content;
+}
+.site .exhibition h1 em {
+  color: #98ecda;
+}
+.site .exhibition .coverTitle p {
+  font: normal clamp(20px, 1.85vw, 32px)/1.35 Georgia;
+  max-width: 26ch;
+  color: #c7d7db;
+}
+.exhibition .livePrint {
+  margin: 0;
+  position: relative;
+  min-width: 0;
+}
+.exhibition canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lifeCover canvas {
+  mask-image: linear-gradient(to right, transparent, #000 19%);
+  background: radial-gradient(#142938, #040811);
+}
+.site .exhibition .livePrint figcaption {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: end;
+  position: absolute;
+  bottom: 2%;
+  right: 4%;
+  font-size: 11px;
+  background: #050a10de;
+  padding: 2px 10px 2px 2px;
+}
+.site .livePrint button {
+  color: #9bede3;
+  background: transparent;
+  border-color: #44625e;
+}
+.exhibition .lifePaths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  border-block: 1px solid #34464d;
+}
+.site .lifePaths a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  align-items: baseline;
+  padding: 24px 12px;
+  min-width: 0;
+  text-decoration: none;
+}
+.lifePaths a:hover,
+.lifePaths a:focus-visible {
+  background: #102127;
+}
+.lifePaths strong {
+  font: normal clamp(23px, 2.2vw, 38px) Georgia;
+  color: #e9f2ee;
+}
+.lifePaths small {
+  grid-column: 2;
+  font: 15px/1.5 system-ui;
+  color: #bfd0d4;
+}
+.site .exhibition .lifeCredit {
+  max-width: none;
+  text-align: center;
+  text-transform: none;
+  margin: 26px 0;
+}
+.lifePrint {
+  grid-template-columns: 56% 44%;
+  margin: 22px 0;
+}
+.lifePrint > div {
+  padding: 7%;
+}
+.site .lifePrint h1 {
+  font-size: clamp(42px, 5.2vw, 85px);
+}
+.site .lifePrint p {
+  font-size: clamp(16px, 1.3vw, 21px);
+  max-width: 40ch;
+}
+.site .exhibition .lifePrint .livePrint figcaption {
+  position: static;
+  justify-content: center;
+}
+.tourNext,
+.exhibition .lifeShelf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-top: 1px solid #30434f;
+  margin-top: 22px;
+}
+.lifeShelf a[aria-current] {
+  color: #ffcb96;
+  text-decoration: underline;
+}
+@media (max-width: 800px) {
+  .lifeCover,
+  .lifePrint {
+    grid-template-columns: 1fr;
+  }
+  .coverTitle {
+    padding: 22px 6% 0;
+  }
+  .site .lifeCover h1 {
+    font-size: clamp(34px, 9.9vw, 74px);
+    margin: 14px 0;
+  }
+  .site .exhibition .coverTitle p {
+    font-size: 19px;
+    max-width: 31ch;
+  }
+  .lifeCover canvas {
+    mask-image: linear-gradient(transparent, #000 15%);
+    margin-top: -12px;
+  }
+  .site .exhibition .livePrint figcaption {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    gap: 8px;
+    right: 0;
+  }
+  .exhibition .lifePaths {
+    grid-template-columns: 1fr;
+  }
+  .site .lifePaths a {
+    padding: 14px 8px;
+    border-top: 1px solid #293942;
+  }
+  .exhibition .lifeKicker {
+    font-size: 10px;
+  }
+  .site .lifePrint h1 {
+    margin: 12px 0;
+  }
+  .lifePrint > div {
+    padding: 5%;
+  }
+}
+.site .lifeResearch {
+  max-width: 850px;
+  margin: auto;
+  font-size: 18px;
+  line-height: 1.65;
+}
+.site .lifeResearch a {
+  color: #94e6dc;
+  text-underline-offset: 4px;
+}
+.lifeResearch details {
+  border-block-start: 1px solid #35444c;
+}
+.lifeResearch summary {
+  padding: 18px 0;
+  cursor: pointer;
+  font: normal clamp(22px, 3vw, 34px) Georgia;
+}
+.lifeResearch section,
+.researchFiles {
+  margin: 32px 0;
+}
+.researchFiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 16px;
+}
+.lifeResearch pre {
+  overflow: auto;
+}
+@media (max-width: 520px) {
+  .site .exhibition .lifePrint .livePrint figcaption {
+    flex-wrap: wrap;
+  }
+  .site .lifeCover .livePrint figcaption {
+    font-size: 9px;
+  }
+}
+.site .exhibition .lifeThanks {
+  max-width: 56ch;
+  margin: 48px auto 0;
+  padding: 22px 0 0;
+  border-top: 1px solid #35464e;
+  font:
+    18px/1.6 Georgia,
+    serif;
+  color: #c3cfd4;
+}
+.site .lifeThanks a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site .lifeThanks p:last-child,
+.site .lifePrint .tourCue {
+  font: 15px/1.5 system-ui;
+  color: #afc6ca;
+}
+.site .exhibition .livePrint button[aria-disabled="true"] {
+  cursor: wait;
+}
+.site .lifeShelf a,
+.site .tourNext a {
+  padding: 8px 0;
+}
+@media (max-width: 520px) {
+  .site .lifeCover .livePrint figcaption {
+    font-size: 11px;
+  }
+  .site .lifePrint .livePrint figcaption {
+    font-size: 12px;
+  }
+}

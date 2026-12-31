@@ -20,7 +20,32 @@ export const pages = {
   "/work-with-me": ["Discuss Your Vision", "Commission a website, membership platform, mobile experience or full-stack application with Pamela J. Terrell, from product definition through launch and refinement."],
   "/about": ["Vision & Philosophy", "Explore how Pamela J. Terrell uses imagination, mathematics, design and engineering to turn open questions into purposeful digital products."],
   "/collaborate": ["Collaborate", "Share an original idea, a research question or a creative experiment with Pamela J. Terrell."],
-  "/experiments": ["Experiments", "Trace a design choice through Signal Path, combine ideas in the Genesis Engine and explore mathematical art with Pamela J. Terrell."],
+  "/experiments": ["Experiments · Beyond the Known", "Explore five interactive works of mathematical art from chaos to simulated life, then visit the Observatory, Signal Path and Genesis Engine.", "/life-exhibition.jpg", "The Emergence of Life, one of five works in Beyond the Known"],
+  "/experiments/architecture-of-chaos": [
+    "The Architecture of Chaos · Beyond the Known",
+    "Trace two paths that start almost together. Explore how tiny differences in starting conditions shape mathematical drawings of chaotic motion.",
+    "/images/beyond/architecture-of-chaos.jpg", "The Architecture of Chaos with a drawing of the Lorenz attractor",
+  ],
+  "/experiments/mathematics-of-nature": [
+    "The Mathematics of Nature · Beyond the Known",
+    "Watch spots and stripes form in a reaction–diffusion simulation. Change the conditions and see how a mathematical model creates patterns reminiscent of nature.",
+    "/images/beyond/mathematics-of-nature.jpg", "The Mathematics of Nature with a simulated reaction–diffusion pattern",
+  ],
+  "/experiments/beyond-three-dimensions": [
+    "Beyond Three Dimensions · Beyond the Known",
+    "Turn a four-dimensional shape and watch its projected shadow change. Explore the geometry of higher dimensions through interactive mathematical art.",
+    "/images/beyond/beyond-three-dimensions.jpg", "Beyond Three Dimensions with a projected geometric figure",
+  ],
+  "/experiments/geometry-of-sound": [
+    "The Geometry of Sound · Beyond the Known",
+    "Draw with waves and listen by choice. Explore how frequency and phase shape computer-generated sound and visual patterns.",
+    "/images/beyond/geometry-of-sound.jpg", "The Geometry of Sound with an image drawn by waves",
+  ],
+  "/experiments/emergence-of-life": [
+    "The Emergence of Life · Beyond the Known",
+    "Watch simulated flocks and cells, compare paired experiments and inspect the code and data behind six computational studies of emergent patterns.",
+    "/life-exhibition.jpg", "The Emergence of Life with aqua and gold particles tracing a projected torus",
+  ],
   "/experiments/observatory": ["The Observatory", "Discover connections between thirteen projects in an interactive atlas or browse a text index."],
   "/experiments/laboratory": ["The Laboratory", "Follow five product decisions through Signal Path, an interactive engineering walkthrough."],
   "/experiments/genesis": ["Genesis Engine", "Pair two creations and save a reproducible Discovery Record with original harmonic artwork."],
@@ -43,9 +68,9 @@ export const pages = {
   "/projects/pinkerton-williams": ["Pinkerton Williams DAV Chapter 18 Case Study", "How Pamela J. Terrell built and has maintained a volunteer website for Pinkerton Williams DAV Chapter 18 since 2016.", "PW.jpg"],
 };
 
-export function getPageMetadata(pathname, imageUrl) {
+export function getPageMetadata(pathname, imageUrl, routes = pages) {
   const path = pathname.replace(/\/+$/, "").toLowerCase() || "/";
-  const page = Object.hasOwn(pages, path) ? pages[path] : undefined;
+  const page = Object.hasOwn(routes, path) ? routes[path] : undefined;
   const [label, description, socialImage, socialImageAlt] = page ?? ["Page Not Found", "Find current services and selected work from Pamela J. Terrell."];
   const image = imageUrl || (socialImage?.startsWith("/") ? socialImage : undefined);
   return {

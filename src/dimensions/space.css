@@ -1,0 +1,30 @@
+.spaceLab .natStage {
+  background: #04080f;
+}
+.spaceLab canvas {
+  display: block;
+  width: min(100%, 69vh);
+  height: auto;
+  margin: auto;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.spaceLab canvas:active {
+  cursor: grabbing;
+}
+.angleGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 18px;
+}
+.spaceLab .natDesk label {
+  min-width: 0;
+}
+.spaceLab .natDesk summary {
+  min-height: 32px;
+}
+@media (max-width: 960px) {
+  .spaceLab canvas {
+    width: min(100%, 54vh);
+  }
+}

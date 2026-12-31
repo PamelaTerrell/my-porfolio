@@ -6,10 +6,14 @@ import { contactEmail } from "../data/contact";
 import { externalSites, portfolioProjects } from "../data/projects";
 import { stabileBrandArtwork } from "../data/pageMetadata.mjs";
 
-function Row({ title, children, id }) {
+const OpenLesson =
+  import.meta.env.DEV || import.meta.env.MODE === "prototype"
+    ? React.lazy(() => import("../learning/OpenLesson"))
+    : null;
+function Row({ title, children, id, headingId }) {
   return (
     <section id={id} className="sigDetail">
-      <h2>{title}</h2>
+      <h2 id={headingId} tabIndex={headingId ? -1 : undefined}>{title}</h2>
       <div>{children}</div>
     </section>
   );
@@ -75,6 +79,9 @@ function Gallery() {
           </div>
         </div>
       </div>
+      {(import.meta.env.DEV || import.meta.env.MODE === "prototype") && (
+        <OpenLesson key={i} index={i} />
+      )}
     </section>
   );
 }
@@ -323,6 +330,19 @@ function Experiments() {
         </div>
         <Art index={3} />
       </section>
+      <Row title="Beyond the Known" headingId="beyond-the-known">
+        <p>
+          How can a few simple rules draw something that feels alive? Start
+          with a work of art, then change one thing and see what happens.
+        </p>
+        <nav className="knownWorks" aria-label="Beyond the Known">
+          <a href="/experiments/architecture-of-chaos">001 · The Architecture of Chaos <small>Follow two paths that begin almost together.</small></a>
+          <a href="/experiments/mathematics-of-nature">002 · The Mathematics of Nature <small>Watch spots and stripes grow from two spreading colors.</small></a>
+          <a href="/experiments/beyond-three-dimensions">003 · Beyond Three Dimensions <small>Turn a shape and see its shadow change.</small></a>
+          <a href="/experiments/geometry-of-sound">004 · The Geometry of Sound <small>Draw with waves. Listen when you choose.</small></a>
+          <a href="/experiments/emergence-of-life">005 · The Emergence of Life <small>Explore six works, from a flock in flight to a world short of food.</small></a>
+        </nav>
+      </Row>
       {[
         [
           "The Observatory",
