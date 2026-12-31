@@ -313,3 +313,33 @@
     font-size: 9.4vw;
   }
 }
+
+.site nav.knownWorks {
+  display: block;
+}
+.site .knownWorks a {
+  display: block;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  font: 400 clamp(21px, 2vw, 29px)/1.25 Georgia, serif;
+  text-decoration: none;
+}
+.site .knownWorks small {
+  display: block;
+  font: 16px/1.55 system-ui;
+  color: #c4d3da;
+  margin-top: 6px;
+}
+.site .knownWorks a:hover { text-decoration: underline; }
+.site :is(.knownWorks,.chaos,.nature,.exhibition) :focus-visible {
+  outline: 2px solid #ffd19c;
+  outline-offset: 3px;
+  scroll-margin: 14px;
+}
+@media (forced-colors: active) {
+  .site :is(.knownWorks,.chaos,.nature,.exhibition) :focus-visible {
+    outline-color: Highlight;
+  }
+  .site [aria-pressed="true"] { border-bottom: 3px solid Highlight; }
+}
+.site #beyond-the-known { align-self: start; }

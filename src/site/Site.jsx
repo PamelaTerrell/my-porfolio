@@ -10,6 +10,11 @@ import "../signature/signature.css";
 import "../sculpture/art.css";
 import "./site.css";
 
+const Life = lazy(() => import("../life/Life"));
+const Sound = lazy(() => import("../sound/Sound"));
+const Dimensions = lazy(() => import("../dimensions/Dimensions"));
+const Nature = lazy(() => import("../nature/Nature"));
+const Chaos = lazy(() => import("../chaos/Chaos"));
 const Studio = lazy(() => import("./Studio"));
 const Work = lazy(() => import("./Work"));
 const Project = lazy(() => import("./Project"));
@@ -83,13 +88,15 @@ function Fragment() {
     if (!id || id.startsWith("genesis/")) return;
     const target =
       id === "directory" || id.startsWith("directory-") ? "more" : id;
-    document.getElementById(target)?.scrollIntoView({ behavior: "instant" });
+    const section = document.getElementById(target);
+    if (target === "beyond-the-known") section?.focus({ preventScroll: true });
+    section?.scrollIntoView({ behavior: "instant" });
   }, [hash]);
   return null;
 }
 
 export default function Site() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   return (
     <div className="innovation signature site">
       <PageMetadata />
@@ -129,6 +136,26 @@ export default function Site() {
             <Fragment />
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route
+                path="/experiments/emergence-of-life"
+                element={<Life key={hash} />}
+              />
+              <Route
+                path="/experiments/geometry-of-sound"
+                element={<Sound key={hash} />}
+              />
+              <Route
+                path="/experiments/beyond-three-dimensions"
+                element={<Dimensions key={hash} />}
+              />
+              <Route
+                path="/experiments/mathematics-of-nature"
+                element={<Nature key={hash} />}
+              />
+              <Route
+                path="/experiments/architecture-of-chaos"
+                element={<Chaos />}
+              />
               <Route path="/projects" element={<Work />} />
               <Route path="/projects/:slug" element={<Project />} />
               {[

@@ -1,0 +1,90 @@
+.site .guide {
+  min-width: 0;
+  color: #c1cdd3;
+  font: 16px/1.6 system-ui;
+}
+.site .guide p {
+  font: inherit;
+  color: inherit;
+  margin: 12px 0;
+}
+.site .guide h2,
+.site .guide h3 {
+  font: normal 30px Georgia;
+  color: #f3f6f7;
+  margin: 18px 0 8px;
+  letter-spacing: -0.025em;
+}
+.site .guide pre {
+  overflow: auto;
+  padding: 14px;
+  background: #070b11;
+  color: #e3eef3;
+  font: 13px/1.7 monospace;
+  max-height: 390px;
+}
+.site .guide button,
+.site .guide select {
+  color: #d8e5e9;
+  background: #111a21;
+  border: 1px solid #34464f;
+  padding: 9px 13px;
+  border-radius: 5px;
+  font: 14px/1.4 system-ui;
+  min-height: 44px;
+  cursor: pointer;
+}
+.site .guide button:hover,
+.site .guide button[aria-pressed="true"] {
+  color: #91efe3;
+  border-color: #7de0cf;
+  background: #10302e;
+}
+.site .guide button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.site .guide :focus-visible {
+  outline: 2px solid #f7ce95;
+  outline-offset: 3px;
+}
+.site .chapters,
+.site .instruments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.site .guide .chapters button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 6px 2px;
+  margin-right: 8px;
+  font-size: 13px;
+}
+.site .guide .chapters button[aria-pressed="true"] {
+  border-color: #83e4d9;
+}
+.site .guide input[type="range"] {
+  accent-color: #83e4d9;
+  width: 100%;
+  min-height: 28px;
+}
+.site .studyGuide {
+  margin: 32px auto;
+  max-width: 850px;
+  padding: 20px 0;
+  border-block: 1px solid #34464f;
+}
+.site .studyGuide summary {
+  cursor: pointer;
+  color: #8ae4d9;
+}
+.site .studyGuide svg {
+  display: block;
+  width: 100%;
+  height: 260px;
+  background: #080c11;
+}

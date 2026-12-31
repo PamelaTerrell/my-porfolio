@@ -1,0 +1,286 @@
+.site .chaos {
+  --sea: #8ae4d9;
+  --muted: #aebdc7;
+  --line: #293339;
+  --micro: 12px/1.5 ui-monospace, monospace;
+}
+.chaosIntro {
+  padding: 28px 0 30px;
+}
+.chaosIntro > div,
+.plateCaption,
+.chaosTools,
+.chaosTabs,
+.modes,
+.timeRail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.site .chaosIntro > div {
+  color: var(--sea);
+  font: var(--micro);
+  letter-spacing: 0.04em;
+}
+.site .chaos h1 {
+  font-size: clamp(50px, 5.7vw, 100px);
+  margin-top: 10px;
+  letter-spacing: -0.06em;
+}
+.site .chaosIntro p {
+  font:
+    italic clamp(20px, 1.65vw, 32px) Georgia,
+    serif;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+.chaosTabs {
+  border-block: 1px solid var(--line);
+  justify-content: start;
+  gap: clamp(22px, 4vw, 90px);
+}
+.site .chaosTabs button,
+.site .modes button {
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  min-height: 54px;
+}
+.site .chaos button[aria-pressed="true"] {
+  border-color: var(--sea);
+  color: var(--sea);
+}
+.instrumentGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(314px, 28vw, 450px);
+  border-bottom: 1px solid var(--line);
+}
+.plateArea {
+  position: relative;
+  min-width: 0;
+  background: #06090f;
+}
+.orbitPlate,
+.orbitPlate canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.orbitPlate {
+  cursor: grab;
+  touch-action: none;
+}
+.orbitPlate:active {
+  cursor: grabbing;
+}
+.plateCaption,
+.plateHint {
+  position: absolute;
+  pointer-events: none;
+  left: 20px;
+  color: #b8ced6;
+  font: var(--micro);
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 3px #000;
+}
+.plateCaption {
+  right: 20px;
+  top: 18px;
+}
+.plateHint {
+  bottom: 14px;
+}
+.chaos .controls {
+  padding: 32px 0 24px clamp(22px, 3vw, 50px);
+  min-width: 0;
+}
+.chaos .controls small,
+.readout,
+.chaos .controls [role="status"] {
+  font: var(--micro);
+  color: var(--muted);
+}
+.site .chaos h2 {
+  margin: 10px 0 24px;
+}
+.chaosRange {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  font-size: 14px;
+  gap: 2px;
+  color: var(--body);
+  min-width: 0;
+}
+.chaosRange span {
+  font: var(--micro);
+  color: var(--sea);
+}
+.chaos input[type="range"] {
+  grid-column: 1/-1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  height: 40px;
+  cursor: pointer;
+  accent-color: var(--sea);
+  background: none;
+  appearance: none;
+}
+.chaos input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #62757e;
+}
+.chaos input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sea);
+  margin-top: -6px;
+}
+.chaos input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: #62757e;
+}
+.chaos input[type="range"]::-moz-range-thumb {
+  background: var(--sea);
+}
+.viewGears {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 22px;
+}
+.timeRail {
+  margin-top: 10px;
+  border-block: 1px solid var(--line);
+  padding: 16px 0 6px;
+  gap: 24px;
+}
+.timeRail label {
+  flex: 1;
+}
+.site .timeRail button {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 40px;
+  justify-content: center;
+  width: 94px;
+  margin-bottom: 10px;
+}
+.chaosTools {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.site .chaosTools button:last-child,
+.site .chaosNotes a {
+  color: var(--sea);
+}
+.site .chaos button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.chaosNotes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8vw;
+  padding: 55px 0;
+}
+.site .chaosNotes p {
+  font-size: 17px;
+  max-width: 58ch;
+  margin: 16px 0;
+}
+.chaos .modes {
+  justify-content: start;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+.chaos h3 {
+  font:
+    400 clamp(24px, 2.2vw, 42px)/1.12 Georgia,
+    serif;
+  margin: 32px 0 16px;
+  letter-spacing: -0.025em;
+}
+.chaos .formula {
+  font:
+    16px/1.9 ui-monospace,
+    monospace;
+  color: var(--sea);
+}
+.chaosNotes > div {
+  min-width: 0;
+}
+.twins svg {
+  width: 100%;
+  display: block;
+  margin: 26px 0 16px;
+}
+.chaosColophon {
+  border-top: 1px solid var(--line);
+  margin-top: 34px;
+}
+@media (max-width: 900px) {
+  .instrumentGrid,
+  .chaosNotes {
+    grid-template-columns: 100%;
+    gap: 0;
+  }
+  .plateArea {
+    height: min(75vw, 560px);
+  }
+  .chaos .controls {
+    padding: 24px 0;
+  }
+  .chaosNotes {
+    padding: 30px 0;
+  }
+}
+@media (max-width: 600px) {
+  .site .chaosIntro > div {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .chaosIntro {
+    padding: 12px 0 22px;
+  }
+  .site .chaos h1 {
+    font-size: 12vw;
+  }
+  .chaosTabs {
+    justify-content: space-between;
+    gap: 3px;
+  }
+  .site .chaosTabs button {
+    font-size: clamp(11px, 3.3vw, 15px);
+  }
+  .plateArea {
+    height: 86vw;
+  }
+  .plateCaption,
+  .plateHint {
+    left: 10px;
+    font-size: 10px;
+  }
+  .plateCaption {
+    right: 10px;
+    top: 9px;
+  }
+  .plateHint {
+    bottom: 8px;
+  }
+  .site .chaosIntro p {
+    font-size: 18px;
+  }
+  .chaosRange {
+    font-size: 13px;
+  }
+  .viewGears {
+    gap: 0 14px;
+  }
+  .chaosRange span {
+    font-size: 11px;
+  }
+}

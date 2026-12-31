@@ -1,0 +1,107 @@
+.lifeLab .natStage {
+  background: #040811;
+}
+.lifeLab canvas {
+  display: block;
+  width: min(100%, 60vh);
+  height: auto;
+  margin: 12px auto;
+}
+.lifeLab .editable {
+  cursor: crosshair;
+}
+.lifeLab dl,
+.lifeControls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 18px 0;
+}
+.lifeLab dl {
+  border-block: 1px solid #29434b;
+  padding: 15px 0;
+}
+.lifeLab dt {
+  font: 13px/1.5 system-ui;
+  color: #acbfca;
+}
+.lifeLab dd {
+  margin: 0;
+  font: 19px/1.4 monospace;
+  color: #99e7dc;
+}
+.lifeLab .lifeControls select {
+  width: 100%;
+  padding: 6px;
+}
+.lifeTrace {
+  width: 100%;
+  display: block;
+  max-height: 78px;
+}
+.forceMap {
+  display: grid;
+  grid-template-columns: 48px repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  font: 13px monospace;
+}
+.forceMap label {
+  background: #0f1923;
+  padding: 6px;
+}
+.lifeLab form,
+.lifeTrial,
+.lifeAudio {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.lifeLab input[type="number"] {
+  color: white;
+  background: #101a25;
+  border: 1px solid #435568;
+  font: 16px monospace;
+  padding: 10px;
+  width: 112px;
+}
+.lifeAudio {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: #0b1520;
+  border: 1px solid #527070;
+  padding: 10px;
+  width: min(94%, 494px);
+}
+.lifeTrial pre {
+  flex: 1;
+}
+.trait {
+  display: flex;
+  gap: 2px;
+  align-items: end;
+  font: 11px monospace;
+  height: 70px;
+}
+.trait span {
+  flex: 1;
+  background: #184b52;
+  color: white;
+  text-align: center;
+  line-height: 14px;
+  padding-bottom: 14px;
+}
+@media (max-width: 960px) {
+  .lifeLab canvas {
+    width: min(100%, 47vh);
+  }
+}
+.lifeControls label > span[aria-hidden] {
+  float: right;
+}

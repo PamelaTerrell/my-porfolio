@@ -1,0 +1,102 @@
+.site .soundLab .soundBar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 12px 0;
+  background: #0b0e12;
+  border-bottom: 1px solid #324148;
+  margin-top: 14px;
+}
+.site .soundBar label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 13px monospace;
+  padding-left: 10px;
+}
+.site .soundBar input[type="range"] {
+  width: 140px;
+}
+.site .soundBar span {
+  margin-left: auto;
+  color: #8ae4d9;
+  font: 13px monospace;
+}
+.site .soundBar .listen {
+  background: #99eadf;
+  color: #0c2022;
+}
+.soundLab .natStage {
+  top: 84px;
+  background: #050910;
+}
+.soundLab .labGrid {
+  border: 0;
+  margin-top: 0;
+}
+.soundLab canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 8px auto;
+}
+.soundLab .soundArt {
+  width: min(100%, 54vh);
+}
+.soundLab .traces {
+  max-width: 530px;
+}
+.soundLab .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+.soundLab .trial {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.soundLab .trial pre {
+  flex: 1;
+}
+.site .soundLab .caution {
+  font-size: 14px;
+  color: #b8c6ce;
+}
+@media (max-width: 960px) {
+  .soundLab .natStage {
+    top: auto;
+  }
+  .soundLab .soundArt {
+    width: min(100%, 45vh);
+  }
+}
+@media (max-width: 640px) {
+  .site .soundBar label {
+    order: 4;
+    width: 100%;
+    padding: 0;
+  }
+  .site .soundBar input[type="range"] {
+    flex: 1;
+  }
+  .site .soundBar span {
+    font-size: 11px;
+  }
+  .site .soundBar button {
+    padding: 6px 9px;
+  }
+  .soundLab .pair {
+    gap: 0 10px;
+  }
+  .site .soundBar {
+    scroll-margin-top: 115px;
+  }
+  .soundLab :focus-visible {
+    scroll-margin-top: 120px;
+  }
+}
