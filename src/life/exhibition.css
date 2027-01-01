@@ -240,20 +240,60 @@
   }
 }
 .site .exhibition .lifeThanks {
-  max-width: 56ch;
-  margin: 48px auto 0;
-  padding: 22px 0 0;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+  gap: 4%;
+  max-width: 1100px;
+  margin: 56px auto 0;
+  padding: 52px 0 24px;
   border-top: 1px solid #35464e;
-  font:
-    18px/1.6 Georgia,
-    serif;
-  color: #c3cfd4;
+}
+.lifeCat { display: block; width: 100%; }
+.site .lifeThanks h2 {
+  font: normal clamp(40px, 4vw, 68px)/1.08 Georgia, serif;
+  letter-spacing: -.04em;
+  margin: 12px 0 20px;
+  color: #f4f0e7;
+}
+.site .lifeThanks em { color: #92e7da; }
+.site .lifeThanks blockquote { margin: 0; }
+.site .lifeThanks blockquote p:first-child {
+  font: clamp(19px, 1.55vw, 24px)/1.5 Georgia, serif;
+  color: #dce6e5;
+  max-width: 45ch;
+  margin: 0 0 12px;
 }
 .site .lifeThanks a {
   text-decoration: underline;
   text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
-.site .lifeThanks p:last-child,
+.site .lifeThanks a:is(:hover, :focus-visible) { color: #ffdf9e; }
+.site .lifeThanks .lifeInvitation {
+  margin: 26px 0 4px;
+  font: 16px/1.55 system-ui;
+  max-width: 46ch;
+}
+.lifeGiving { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.site .lifeGiving a { padding: 12px 0; font: 500 15px/1.5 system-ui; }
+.lifeGiving a::after { content: " ↗" / ""; }
+@media (prefers-reduced-motion: no-preference) {
+  .lifeThanks:is(:hover, :focus-within) .lifeOrbit {
+    animation: lifeStarlight 3s ease-in-out 1;
+  }
+  @keyframes lifeStarlight { to { stroke-dashoffset: -33.1; } }
+}
+@media (max-width: 760px) {
+  .site .exhibition .lifeThanks {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 12px;
+    margin-top: 32px;
+  }
+  .lifeCat { max-width: 290px; margin: auto; }
+}
+.site .lifeThanks blockquote p:last-child,
 .site .lifePrint .tourCue {
   font: 15px/1.5 system-ui;
   color: #afc6ca;

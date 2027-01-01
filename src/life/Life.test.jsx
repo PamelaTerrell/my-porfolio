@@ -85,6 +85,12 @@ test("the entrance offers all three pathways without starting a worker", async (
     expect(
       [...node.querySelectorAll(".lifePaths a")].map((a) => a.hash),
     ).toEqual(["#experience-1", "#conditions-v1=0.31415.2.0", "#research"]);
+    expect(node.querySelector(".lifeThanks h2").textContent).toBe("For dogs and cats.");
+    expect([...node.querySelectorAll(".lifeGiving a")].map(a => a.href)).toEqual([
+      "https://bestfriends.org/foster",
+      "https://bestfriends.org/volunteer",
+      "https://bestfriends.org/donate",
+    ]);
     expect(node.querySelector(".lifeThanks a").href).toBe(
       "https://bestfriends.org/",
     );

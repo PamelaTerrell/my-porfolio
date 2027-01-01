@@ -4,6 +4,7 @@ import { recipe, encode, maxTicks } from "./config";
 import { comparison, pairs, pairLink } from "./pairs";
 import { paint } from "./paint";
 import cover from "./symbiosis.webp";
+import Constellation from "./Constellation";
 import "./exhibition.css";
 
 const works = [
@@ -243,12 +244,27 @@ export default function Exhibition({ index }) {
             An exhibition of computational art by Pamela J. Terrell
           </p>
           <aside className="lifeThanks" aria-label="A personal thank-you">
-            <p>
-              When I needed help with a colony of very sick cats,{" "}
-              <a href="https://bestfriends.org/">Best Friends Animal Society</a>{" "}
-              was the only organization that came to my aid. I’m grateful.
-            </p>
-            <p>— Pamela J. Terrell</p>
+            <Constellation />
+            <div>
+              <span className="lifeKicker">A personal thank-you</span>
+              <h2>For <em>dogs and cats.</em></h2>
+              <blockquote>
+                <p>
+                  When I needed help with a colony of very sick cats,{" "}
+                  <a href="https://bestfriends.org/">Best Friends Animal Society</a>{" "}
+                  was the only organization that came to my aid. I’m grateful.
+                </p>
+                <p>— Pamela J. Terrell</p>
+              </blockquote>
+              <p className="lifeInvitation">
+                If you’d like to help, here are three ways to get involved with Best Friends.
+              </p>
+              <div className="lifeGiving">
+                <a href="https://bestfriends.org/foster">Foster a pet</a>
+                <a href="https://bestfriends.org/volunteer">Volunteer</a>
+                <a href="https://bestfriends.org/donate">Donate</a>
+              </div>
+            </div>
           </aside>
         </>
       ) : (
