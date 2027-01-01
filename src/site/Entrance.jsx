@@ -27,6 +27,11 @@ const works = [
     "emergence-of-life",
     "Follow Particle Life trails wrapped around a ring. How do local forces shape a crowd?",
   ],
+  [
+    "The Shape of Light",
+    "shape-of-light",
+    "One source, two arcs. Depth traces changing alignment. At the center, a point of light becomes a ring.",
+  ],
 ];
 const link = (i) => "/experiments/" + works[i][1];
 
@@ -79,7 +84,7 @@ export default function Entrance() {
     <section className="known" aria-labelledby="beyond-the-known">
       <div className="knownScene">
         <div className="knownIntro">
-          <small>Inaugural collection</small>
+          <small>Scientific collection</small>
           <h2 id="beyond-the-known" tabIndex={-1}>
             Beyond
             <br />
@@ -87,29 +92,45 @@ export default function Entrance() {
           </h2>
         </div>
         <div className="knownSky" ref={host} aria-hidden="true">
-          {failed && (
-            <img
-              alt=""
-              src={
-                index === 4
-                  ? "/life-exhibition.jpg"
-                  : "/images/beyond/" + works[index][1] + ".jpg"
-              }
-            />
+          {failed && index === 5 ? (
+            <svg viewBox="0 0 400 360" width="100%" height="100%">
+              <circle
+                cx="200"
+                cy="180"
+                r="110"
+                fill="none"
+                stroke="#9ee9df"
+                strokeWidth="8"
+              />
+              <circle cx="200" cy="180" r="103" fill="none" stroke="#e4c69b" />
+            </svg>
+          ) : (
+            failed && (
+              <img
+                alt=""
+                src={
+                  index === 4
+                    ? "/life-exhibition.jpg"
+                    : "/images/beyond/" + works[index][1] + ".jpg"
+                }
+              />
+            )
           )}
         </div>
         <div className="knownPicker">
           <div className="knownControls">
             <button
               aria-label="Previous artwork"
-              onClick={() => select((index + 4) % 5)}
+              onClick={() => select((index + works.length - 1) % works.length)}
             >
               ←
             </button>
-            <span aria-hidden="true">0{index + 1} / 05</span>
+            <span aria-hidden="true">
+              0{index + 1} / 0{works.length}
+            </span>
             <button
               aria-label="Next artwork"
-              onClick={() => select((index + 1) % 5)}
+              onClick={() => select((index + 1) % works.length)}
             >
               →
             </button>
@@ -131,7 +152,11 @@ export default function Entrance() {
           </div>
         </div>
       </div>
-      <nav className="knownWorks" aria-label="Beyond the Known">
+      <nav
+        className="knownWorks"
+        style={{ "--count": works.length }}
+        aria-label="Beyond the Known"
+      >
         {works.map(([title, slug], i) => (
           <a
             key={slug}

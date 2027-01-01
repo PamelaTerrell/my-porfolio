@@ -101,7 +101,7 @@
 }
 .site nav.knownWorks {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(var(--count, 5), minmax(0, 1fr));
   gap: 2vw;
   align-items: stretch;
   padding-bottom: 32px;

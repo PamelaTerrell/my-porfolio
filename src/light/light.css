@@ -1,0 +1,638 @@
+.site .lightStudy {
+  padding: 22px 0 72px;
+  color: #f6f4ee;
+}
+.lightStudy > a,
+.lightStudy small,
+.lensLayout figcaption {
+  font:
+    12px/1.5 ui-monospace,
+    monospace !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e4c69b !important;
+}
+.lensLayout {
+  display: grid;
+  grid-template-columns: 39% 61%;
+  align-items: center;
+  min-height: 580px;
+}
+.site .lensText h1 {
+  font: normal clamp(70px, 7.8vw, 154px)/0.92 var(--serif);
+  letter-spacing: -0.055em;
+  margin: 22px 0;
+}
+.lensText em {
+  color: #9ee9df;
+}
+.site .lensText p {
+  font-size: clamp(17px, 1.4vw, 23px);
+  max-width: 34ch;
+  color: #c9d6de;
+  line-height: 1.48;
+}
+.site .lensLayout figure {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  min-width: 0;
+}
+.lensField {
+  isolation: isolate;
+  position: relative;
+  background: #0b0d10;
+  aspect-ratio: 1;
+  width: min(100%, 75vh);
+  margin: auto;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+.lensField::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  background: radial-gradient(
+    ellipse,
+    #071420 5%,
+    #06121b 46%,
+    transparent 72%
+  );
+}
+.lensField::after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    #cbe9f988 0deg 0.16deg,
+    transparent 0.16deg 3deg
+  );
+  mask: radial-gradient(closest-side, transparent 98%, black 98.2%);
+  pointer-events: none;
+}
+.lensPlate,
+.lensPlate canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lensPlate {
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(closest-side, black 80%, transparent 100%);
+}
+.site .lensControls .passage {
+  margin-top: 10px;
+  border: none;
+  color: #a0eadf;
+  font-size: 15px;
+  padding-left: 0;
+}
+.lensAxis {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 50%;
+  border-top: 1px solid #bdebf12a;
+}
+.lensDot {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffd398;
+  box-shadow:
+    0 0 0 4px #121624a8,
+    0 0 14px #f69854;
+  transform: translate(-50%, -50%);
+}
+.lensControls {
+  margin-top: 38px;
+  max-width: 380px;
+}
+.lensControls label,
+.lensControls div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lensControls .angle {
+  color: #a0f1e7;
+  font: 16px monospace;
+}
+.lensControls input {
+  display: block;
+  width: 100%;
+  accent-color: #90e2d8;
+  cursor: ew-resize;
+  height: 44px;
+  margin: 4px 0 12px;
+}
+.site .lensControls button {
+  flex: 1;
+  border: 1px solid #719592;
+  border-radius: 30px;
+  justify-content: center;
+  padding: 6px 8px;
+}
+.site .lensControls button[aria-pressed="true"] {
+  background: #a0eadf;
+  color: #06171a;
+}
+.lensGuide {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  border-top: 1px solid var(--rule);
+  margin-top: 48px;
+  padding-top: 32px;
+}
+.site .lensGuide p {
+  margin: 12px 0;
+  max-width: 62ch;
+  color: #c9d6de;
+  line-height: 1.6;
+}
+.site .lensGuide div:first-child p {
+  font: 23px var(--serif);
+  color: #a0eadf;
+}
+.site .lensGuide h2 {
+  font: 36px var(--serif);
+}
+.lensGuide summary,
+.site .lensGuide a {
+  cursor: pointer;
+  color: #a0eadf;
+  padding: 12px 0;
+}
+@media (max-width: 850px) {
+  .lensLayout,
+  .lensText {
+    display: contents;
+  }
+  .site .lensText h1 {
+    font-size: clamp(48px, 10vw, 76px);
+    margin: 12px 0;
+  }
+  .lensText br {
+    display: none;
+  }
+  .lensText em:before {
+    content: " ";
+  }
+  .lensText small {
+    display: none;
+  }
+  .site .lensText p {
+    max-width: 44ch;
+  }
+  .site .lightStudy {
+    display: flex;
+    flex-direction: column;
+  }
+  .lensLayout figure {
+    order: 1;
+  }
+  .lensControls {
+    order: 2;
+    max-width: none;
+    margin-top: 24px;
+  }
+  .lensGuide {
+    order: 3;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .lensField {
+    width: min(100%, 460px);
+  }
+}
+.site .lensTop,
+.site .lensFoot,
+.lightStudy .choices,
+.lightStudy .story,
+.lightStudy .downloads {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.site .lensTop,
+.site .lensFoot {
+  justify-content: space-between;
+}
+.site .lensTop > a,
+.site .lensName,
+.site .story span {
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d5dce0;
+}
+.site .lensTop nav {
+  display: flex;
+  gap: clamp(12px, 2.8vw, 48px);
+  flex-wrap: wrap;
+}
+.site .lensTop nav a[aria-current] {
+  color: #a1ede0;
+  border-bottom: 1px solid;
+}
+.lensBody {
+  scroll-margin-top: 80px;
+}
+.lensBody:focus-visible {
+  outline: 1px solid #6bb1a8;
+  outline-offset: 8px;
+}
+.site .lensText h2,
+.site .lensChapter h3 {
+  font: normal clamp(24px, 2.3vw, 40px)/1.15 var(--serif);
+  letter-spacing: -0.02em;
+  margin: 28px 0 12px;
+}
+.site .story {
+  margin-top: 24px;
+}
+.site .lightStudy .story button,
+.site .lensChapter button {
+  border: 1px solid #72938e;
+  padding: 9px 19px;
+  border-radius: 32px;
+}
+.site .lightStudy button.primary,
+.site .choices [aria-pressed="true"] {
+  background: #a0eadf;
+  border: 1px solid #a0eadf;
+  color: #071316;
+}
+.site .lightStudy .story button:hover,
+.site .lensChapter button:hover {
+  border-color: #fcdb9f;
+}
+.site .lensGuide {
+  grid-template-columns: minmax(0, 35fr) minmax(0, 57fr);
+  gap: 8%;
+}
+.site .lensGuide h2 {
+  font: normal clamp(27px, 3vw, 48px)/1.12 var(--serif);
+  letter-spacing: -0.02em;
+}
+.site .lensFoot {
+  margin-top: 48px;
+  border-top: 1px solid var(--rule);
+  padding: 24px 0;
+}
+.site .lensFoot p {
+  color: #bac7cd;
+  max-width: 50ch;
+}
+.site .lensFoot a {
+  margin-left: auto;
+  color: #a0eadf;
+  font: 26px var(--serif);
+}
+.site .lensName {
+  margin: 60px 0 12px;
+}
+.site .lensChapter h2 {
+  font: normal clamp(46px, 6.2vw, 110px)/1.03 var(--serif);
+  letter-spacing: -0.05em;
+  margin: 20px 0;
+  color: #b1efe6;
+  text-wrap: balance;
+}
+.site .lensChapter p {
+  font-size: clamp(16px, 1.24vw, 21px);
+  color: #c6d4de;
+  line-height: 1.6;
+  margin: 14px 0;
+  max-width: 66ch;
+}
+.site .lensChapter summary,
+.site .lensChapter a {
+  color: #a0eadf;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  display: inline;
+  padding: 4px 0;
+}
+.site .lensChapter summary {
+  display: list-item;
+  padding: 14px 0;
+}
+.site .lightStudy .choices {
+  margin: 26px 0;
+}
+.site .trial,
+.site .readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7%;
+  border-block: 1px solid var(--rule);
+  padding: 32px 0;
+}
+.site .trial h3 {
+  margin-top: 0;
+}
+.site .trial label,
+.site .trial input {
+  display: block;
+  width: 100%;
+  accent-color: #a0eadf;
+  min-height: 44px;
+}
+.site .trial input {
+  margin: 0 0 16px;
+}
+.site .trial label {
+  min-height: 24px;
+  margin-top: 20px;
+}
+.site .trial strong {
+  float: right;
+  color: #a0eadf;
+}
+.site .trial input[type="text"],
+.site .trial input#prediction {
+  color: #f4ffff;
+  background: #091720;
+  border: 1px solid #7a9aa3;
+  border-radius: 6px;
+  padding: 12px;
+  font: inherit;
+  box-sizing: border-box;
+}
+.site .trial input::placeholder {
+  color: #abbfc9;
+}
+.site .trial .primary {
+  margin-right: 10px;
+}
+.site .readings {
+  border-top: none;
+  gap: 3%;
+}
+.site .reading {
+  margin: 0;
+}
+.reading figcaption {
+  font: 32px var(--serif);
+  text-align: center;
+}
+.reading svg {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  margin: auto;
+}
+.reading dl > div,
+.checks > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--rule);
+  padding: 12px 0;
+  color: #cad8de;
+}
+.reading dd,
+.checks dt {
+  font-variant-numeric: tabular-nums;
+  color: #a6eee4;
+  margin: 0;
+}
+.checks dt {
+  min-width: 185px;
+}
+.checks dd {
+  margin: 0;
+}
+.site .papers section {
+  max-width: 840px;
+  padding: 40px 0;
+  margin: 36px auto 0;
+  border-top: 1px solid var(--rule);
+}
+.site .papers .equation {
+  font: clamp(22px, 2.2vw, 34px)/1.4 var(--serif);
+  color: #a6eee4;
+  border-left: 2px solid;
+  padding-left: 20px;
+}
+.site .downloads {
+  margin: 14px 0;
+  gap: 24px;
+}
+@media (max-width: 850px) {
+  .site .lensLayout,
+  .site .lensText {
+    display: block;
+  }
+  .site .lensLayout {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .site .lensText {
+    display: contents;
+  }
+  .site .lensText > div {
+    order: 2;
+  }
+  .site .lensLayout figure {
+    order: 1;
+  }
+  .site .lensText h2 {
+    margin: 0 0 12px;
+  }
+  .site .lensLayout h1 {
+    margin-top: 28px;
+  }
+  .site .lensGuide,
+  .site .trial {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .site .lensGuide {
+    margin-top: 32px;
+  }
+  .site .lensBody {
+    scroll-margin-top: 125px;
+  }
+  .site .lightStudy .choices {
+    gap: 8px;
+  }
+  .site .choices button {
+    padding: 9px 12px;
+  }
+  .site .checks > div,
+  .site .reading dl > div {
+    display: block;
+  }
+  .site .reading dl > div {
+    min-height: 75px;
+  }
+  .site .readings {
+    font-size: 14px;
+  }
+  .site .checks dd {
+    margin-top: 6px;
+  }
+  .site .lensTop nav {
+    font-size: 15px;
+  }
+  .site .lensLayout .story {
+    margin-top: 0;
+  }
+}
+.site .rays {
+  margin: 18px 0 0;
+}
+.site .rays svg {
+  display: block;
+  width: 100%;
+  max-width: 470px;
+}
+.site .rays figcaption {
+  color: #bfced4;
+  margin-top: 12px;
+}
+.site .readings {
+  scroll-margin-top: 12px;
+}
+.site .readings:focus-visible {
+  outline: 2px solid #90e2d8;
+  outline-offset: 4px;
+}
+.site .lensText h1 {
+  font-size: clamp(62px, 7.1vw, 140px);
+}
+.site .lensControls {
+  margin-top: 24px;
+}
+.site .lensControls .passage {
+  margin-top: 0;
+}
+.site .lensField {
+  width: min(100%, 79vh);
+}
+.site .lensGuide h2 {
+  text-wrap: balance;
+}
+@media (max-width: 850px) {
+  .site .lensLayout h1 {
+    font-size: clamp(44px, 10vw, 76px);
+  }
+  .site .lensLayout {
+    gap: 12px;
+  }
+  .site .lensLayout .lensField {
+    width: min(100%, 44svh, 435px);
+  }
+  .site .lensLayout .lensControls {
+    margin: 8px auto 0;
+    width: 100%;
+  }
+  .site .lensLayout.freeLens .lensControls {
+    order: 1;
+  }
+  .site .lensLayout .story {
+    gap: 8px;
+  }
+  .site .lensLayout .story button {
+    padding: 8px 12px;
+  }
+  .site .lensGuide {
+    margin-top: 20px;
+  }
+  .site .lensLayout .lensNarrative h2 {
+    margin: 0 0 6px;
+  }
+  .site .lensControls input {
+    margin: 0 0 4px;
+  }
+  .site .lensControls button {
+    font-size: 15px;
+  }
+}
+.site .hiddenLens svg {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+}
+.site .hiddenLens [role="status"] {
+  color: #acece8;
+  font-variant-numeric: tabular-nums;
+}
+.site .hiddenLens label {
+  display: flow-root;
+}
+.site .lensField {
+  box-shadow: 0 0 72px #2469a22b;
+}
+.site .lensFit {
+  width: 100%;
+  max-width: 42rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(14px, 1.25vw, 19px);
+}
+.site .lensFit caption {
+  color: #c4e9ef;
+  text-align: left;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+.site .lensFit th,
+.site .lensFit td {
+  padding: 10px 2px;
+  border-bottom: 1px solid #34515e;
+  text-align: right;
+  font-weight: 400;
+}
+.site .lensFit th:first-child {
+  text-align: left;
+}
+.site .lensFit tbody tr:last-child {
+  color: #acf1e5;
+}
+.site .lightSamples {
+  padding: clamp(14px, 3vw, 36px);
+  background: linear-gradient(125deg, #0c222d, #081019);
+  margin: 24px 0;
+  border-left: 2px solid #68babc;
+}
+.site .inferJump {
+  color: #a4ede0;
+  text-decoration: underline;
+  padding-block: 12px;
+}
+.site .hiddenLens button {
+  margin: 8px 8px 0 0;
+}
+.site .hiddenLens > div {
+  min-width: 0;
+}
+.site .lightStudy :focus-visible {
+  outline: 2px solid #a0eadf;
+  outline-offset: 4px;
+}
+.site .hiddenLens [tabindex="-1"] {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 760px) {
+  .site .trial.hiddenLens {
+    gap: 18px;
+  }
+  .site .hiddenLens svg {
+    max-height: 260px;
+  }
+}

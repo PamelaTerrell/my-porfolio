@@ -91,7 +91,7 @@ export default function Exhibition({ index }) {
       });
       worker.current = w;
       w.onmessage = ({ data }) => {
-        if (w !== worker.current || data.progress !== undefined) return;
+        if (w !== worker.current || !canvas.current || data.progress !== undefined) return;
         paint(canvas.current, data, cfg.view, false);
         setTime(data.t);
         if (data.t >= maxTicks[cfg.id] || (!home && data.t === cfg.t)) {

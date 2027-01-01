@@ -66,7 +66,7 @@ test.each(routes)("professional destination %s", async (path) => {
     );
     if (path === "/experiments") {
       const links = [...node.querySelectorAll(".knownWorks a")];
-      expect(links).toHaveLength(5);
+      expect(links).toHaveLength(6);
       for (const link of links) expect(routes).toContain(link.pathname);
     }
     if (path.startsWith("/experiments/") && pages[path][0].includes("Beyond the Known"))

@@ -7,6 +7,7 @@ it.each([
   "beyond-three-dimensions",
   "geometry-of-sound",
   "emergence-of-life",
+  "shape-of-light",
 ])("provides public exhibition metadata for %s", (slug) => {
   const path = "/experiments/" + slug;
   const page = getPageMetadata(path + "/");
