@@ -1,0 +1,254 @@
+.site .known {
+  margin: 0 -6.82%;
+  padding: 0 6.82%;
+  isolation: isolate;
+  border-block: 1px solid #87dcd52e;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 70% 40%,
+    #0b2631,
+    #060f18 36%,
+    #050b11 68%
+  );
+}
+.site .knownScene {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: clamp(570px, 48vw, 810px);
+  padding: 48px 0;
+}
+.knownSky {
+  position: absolute;
+  inset: 0 -7% 0 36%;
+  z-index: 0;
+}
+.knownSky canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.knownIntro small,
+.knownControls span,
+.knownWorks span {
+  font:
+    12px/1.3 ui-monospace,
+    monospace;
+  letter-spacing: 0.17em;
+  color: #ecc695;
+  text-transform: uppercase;
+}
+.knownIntro small::before {
+  content: "";
+  display: inline-block;
+  width: 34px;
+  border-top: 1px solid;
+  margin: 0 15px 4px 0;
+}
+.site .knownIntro h2 {
+  width: fit-content;
+  font: normal clamp(80px, 8.6vw, 152px)/0.87 var(--serif);
+  scroll-margin-top: clamp(110px, 10vw, 200px);
+  margin: 34px 0 0;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+}
+.knownIntro em {
+  color: #9aeee2;
+}
+
+.site .knownControls {
+  display: flex;
+  align-items: center;
+
+  margin: clamp(32px, 3.2vw, 60px) 0 18px;
+  gap: 18px;
+}
+.site .knownControls button {
+  justify-content: center;
+  min-width: 44px;
+  border: 1px solid #add6d65c;
+  border-radius: 50%;
+  font-size: 22px;
+  border-color: #a7dada6e;
+}
+.site .knownControls button:hover {
+  background: #173643;
+  text-decoration: none;
+}
+.site .knownControls .knownPlay {
+  border: 0;
+  font-size: 15px;
+  padding: 0 10px;
+  border-radius: 10px;
+}
+.site .knownPicker a {
+  font: 400 clamp(23px, 2vw, 34px)/1.16 var(--serif);
+
+  color: #f4f5f2;
+  margin: 0;
+  letter-spacing: -0.025em;
+  font-size: clamp(26px, 2.32vw, 42px);
+}
+.site .knownPicker p {
+  max-width: 37ch;
+  min-height: 4.8em;
+  line-height: 1.55;
+  color: #bdcdd9;
+  font-size: clamp(16px, 1.22vw, 21px);
+  margin-top: 6px;
+  text-wrap: pretty;
+}
+.site nav.knownWorks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2vw;
+  align-items: stretch;
+  padding-bottom: 32px;
+}
+.site .knownWorks a {
+  display: block;
+  border-top: 1px solid #accad34d;
+  font: 400 clamp(19px, 1.7vw, 30px)/1.15 var(--serif);
+  text-wrap: balance;
+  padding: 18px 0 12px;
+  font-size: clamp(19px, 1.55vw, 28px);
+  color: #bdcdd9;
+}
+.site .knownWorks .lit {
+  color: #97efe1;
+  border-color: currentColor;
+}
+.site .knownWorks span {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  color: inherit;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.site .knownIntro,
+.site .knownPicker {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: 44%;
+}
+.site .knownIntro h2:focus-visible {
+  outline-offset: 10px;
+  outline: 2px solid #8ae4d9;
+}
+.site .knownIntro:focus-within small {
+  color: #fff0cf;
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+.site .knownSky {
+  pointer-events: auto;
+  inset: 0 -6% 0 36%;
+  display: grid;
+  align-items: center;
+}
+.site .knownPicker {
+  width: 42%;
+  max-width: 42%;
+}
+.site .knownPicker a span {
+  color: #9fe8e1;
+  font-size: 0.66em;
+}
+.site .knownWorks a.lit {
+  color: #a3f0e4;
+}
+.site .knownWorks a.lit span {
+  color: #ecc695;
+}
+.site .knownSky canvas {
+  position: absolute;
+  inset: 0;
+}
+.site .knownSky img {
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .site .known {
+    margin: 0 -5%;
+    padding: 0 5%;
+    background: radial-gradient(ellipse at 50% 36%, #0b2631, #050b11 49%);
+  }
+  .site .knownScene {
+    padding: 40px 0 24px;
+    text-align: center;
+  }
+  .site .knownIntro h2 {
+    scroll-margin-top: 86px;
+    margin: 20px auto 0;
+    font-size: clamp(50px, 13.8vw, 85px);
+  }
+  .site .knownPicker p {
+    margin: auto;
+    max-width: 36ch;
+  }
+  .site .knownSky {
+    position: relative;
+    margin: 0 -5%;
+    inset: auto;
+    height: min(81vw, 405px);
+  }
+  .site .knownControls {
+    justify-content: center;
+    margin: 0 auto 12px;
+    gap: 14px;
+  }
+  .site nav.knownWorks {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .site .knownWorks a {
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    font-size: 21px;
+  }
+  .site .knownWorks span {
+    margin: 0;
+    min-width: 38px;
+  }
+
+  .site .knownIntro,
+  .site .knownPicker {
+    margin: auto;
+    width: 100%;
+    max-width: 100%;
+  }
+  .site .knownIntro h2:focus-visible {
+    outline-offset: 7px;
+  }
+  .site .knownPicker {
+    width: 100%;
+    max-width: 100%;
+  }
+  .site .knownPicker p {
+    margin: 4px auto 0;
+  }
+}
+@media (forced-colors: active) {
+  .knownSky {
+    display: none;
+  }
+  .site .knownIntro h2:focus-visible {
+    outline: 2px solid Highlight;
+  }
+  .site .knownSky {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .site .knownIntro h2 {
+    font-size: 7.9vw;
+  }
+  .site .knownSky {
+    inset: 0 -7% 0 39%;
+  }
+}
