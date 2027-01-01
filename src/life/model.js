@@ -115,7 +115,9 @@ export function measure({ s, p, id }) {
     },
   };
 }
-export function tick(w) {
+export const historyLength = 96;
+
+export function tick(w, recordHistory = true) {
   const { s, p, id, rng } = w;
   if (id === 0) life(s, p);
   if (id === 1 || id === 3) motion(s, p, id === 3);
@@ -126,9 +128,10 @@ export function tick(w) {
   }
   if (id === 5) ecology(s, p, rng);
   w.t++;
+  if (!recordHistory) return;
   const m = measure(w);
   w.history.push([m.value, m.stats["Neutral mean"] ?? 0, m.bins]);
-  if (w.history.length > 96) w.history.shift();
+  if (w.history.length > historyLength) w.history.shift();
 }
 export function snapshot(w) {
   const { s, id, t, p, history } = w;

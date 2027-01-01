@@ -103,3 +103,21 @@ test("legacy v1 discoveries replay while unrecognized models are rejected", () =
   );
   expect(readPair("#conditions-v2=5.31415.2.60")).toBeNull();
 });
+
+test.each([0, 1, 2, 3, 4, 5])(
+  "long replay of study %i retains the exact live chart and next frame",
+  (id) => {
+    const cfg = recipe(id);
+    const live = replay({ ...cfg, t: 0 });
+    const events = id === 5 ? [[35, "shock", 1]] : [];
+    for (let t = 0; t < 150; t++) {
+      if (t === 35 && events.length) edit(live, events[0]);
+      tick(live);
+    }
+    const restored = replay({ ...cfg, events, t: 150 });
+    expect(snapshot(restored)).toEqual(snapshot(live));
+    tick(restored);
+    tick(live);
+    expect(snapshot(restored)).toEqual(snapshot(live));
+  },
+);
