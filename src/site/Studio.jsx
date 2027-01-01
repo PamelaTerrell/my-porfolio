@@ -1,3 +1,4 @@
+import Entrance from "./Entrance";
 import React, { useState } from "react";
 import { Portrait } from "../innovation/Innovation";
 import { Study, works as sculptures } from "../sculpture/Studies";
@@ -327,22 +328,11 @@ function Experiments() {
             way to navigate, change a design decision or turn two ideas into a
             drawing.
           </p>
+          <a href="#beyond-the-known">Enter Beyond the Known ↓</a>
         </div>
         <Art index={3} />
       </section>
-      <Row title="Beyond the Known" headingId="beyond-the-known">
-        <p>
-          How can a few simple rules draw something that feels alive? Start
-          with a work of art, then change one thing and see what happens.
-        </p>
-        <nav className="knownWorks" aria-label="Beyond the Known">
-          <a href="/experiments/architecture-of-chaos">001 · The Architecture of Chaos <small>Follow two paths that begin almost together.</small></a>
-          <a href="/experiments/mathematics-of-nature">002 · The Mathematics of Nature <small>Watch spots and stripes grow from two spreading colors.</small></a>
-          <a href="/experiments/beyond-three-dimensions">003 · Beyond Three Dimensions <small>Turn a shape and see its shadow change.</small></a>
-          <a href="/experiments/geometry-of-sound">004 · The Geometry of Sound <small>Draw with waves. Listen when you choose.</small></a>
-          <a href="/experiments/emergence-of-life">005 · The Emergence of Life <small>Explore six works, from a flock in flight to a world short of food.</small></a>
-        </nav>
-      </Row>
+      <Entrance />
       {[
         [
           "The Observatory",
