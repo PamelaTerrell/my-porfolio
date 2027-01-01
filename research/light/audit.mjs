@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const { comparisons, grids, sheetChecks } = JSON.parse(
-  readFileSync("src/light/checks.json"),
+  readFileSync(process.argv[2] ?? "src/light/checks.json"),
 );
 assert.deepEqual(
   [comparisons.length, grids.length, sheetChecks.length],

@@ -1,7 +1,7 @@
 import audit from "../../research/light/audit.mjs?raw";
 import Sampling from "./Sampling";
 import React from "react";
-import results from "./checks.json?url";
+import results from "./checks.json?raw";
 import engine from "./measure.mjs?raw";
 import protocol from "./validate.mjs?raw";
 const code = (text, name) => (
@@ -21,6 +21,11 @@ export default function Research() {
         A telescope measures arriving light. A mass map is an interpretation
         built from those measurements and assumptions about the intervening
         space. What evidence could separate two explanations?
+      </p>
+      <p>
+        The spiral is generated artwork. The numerical trials test an idealized
+        lens and a uniform disk. These are internal computational checks.
+        No independent specialist has validated this exhibition.
       </p>
       <section>
         <small>01 / From spacetime to a lens</small>
@@ -177,7 +182,10 @@ export default function Research() {
           </p>
         </details>
         <div className="downloads">
-          <a href={results} download="checks.json">
+          <a
+            href={"data:application/json;charset=utf-8," + encodeURIComponent(results)}
+            download="checks.json"
+          >
             All trials · JSON ↓
           </a>
           {code(engine, "measure.mjs")}
@@ -185,14 +193,15 @@ export default function Research() {
           {code(audit, "audit.mjs")}
         </div>
         <p>
-          Save measure.mjs and validate.mjs in one folder. With Node 22.17.1,
+          Save all four downloads in one folder. From that folder with Node 22.17.1,
           run <code>node validate.mjs &gt; repeat.json</code>. Compare numerical
           fields with checks.json. Small floating-point differences are
           possible.
         </p>
         <p>
-          For an independent check, place checks.json in src/light under your
-          working folder and run <code>node audit.mjs</code> there. This
+          For a second calculation run <code>node audit.mjs checks.json</code>.
+          If your browser renamed the JSON file, substitute its actual filename
+          in quotes. This
           integrates source annuli with Simpson’s rule, recounts raster hits
           using reflection and solves the transformed quadratic directly.
           Maximum relative disk difference was below 0.000040% in this sample.
