@@ -20,7 +20,7 @@ export const pages = {
   "/work-with-me": ["Discuss Your Vision", "Commission a website, membership platform, mobile experience or full-stack application with Pamela J. Terrell, from product definition through launch and refinement."],
   "/about": ["Vision & Philosophy", "Explore how Pamela J. Terrell uses imagination, mathematics, design and engineering to turn open questions into purposeful digital products."],
   "/collaborate": ["Collaborate", "Share an original idea, a research question or a creative experiment with Pamela J. Terrell."],
-  "/experiments": ["Experiments · Beyond the Known", "Explore six interactive works of mathematical art from chaos to gravitational lensing, then visit the Observatory, Signal Path and Genesis Engine.", "/life-exhibition.jpg", "The Emergence of Life, one of five works in Beyond the Known"],
+  "/experiments": ["Experiments · Beyond the Known", "Explore six interactive works of mathematical art from chaos to gravitational lensing, then visit the Observatory, Signal Path and Genesis Engine.", "/life-exhibition.jpg", "The Emergence of Life, one of six works in Beyond the Known"],
   "/experiments/architecture-of-chaos": [
     "The Architecture of Chaos · Beyond the Known",
     "Trace two paths that start almost together. Explore how tiny differences in starting conditions shape mathematical drawings of chaotic motion.",
