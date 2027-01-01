@@ -1,3 +1,4 @@
+import { images } from "../light/model";
 import archive from "./entrance-samples.txt?raw";
 import { torus, transform, matrix, project } from "../dimensions/geometry";
 
@@ -77,6 +78,19 @@ export function cloud(id, count) {
       y = 0.71 * sin(2 * a);
       z = (phi - 0.5) * 0.9;
       gold = phi ** 3;
+    } else if (id === 5) {
+      // A stack of source contours. Depth encodes alignment, not distance.
+      const layer = Math.floor(t * 41) - 20;
+      const angle = u * tau;
+      const a = layer * .016 + .09 * cos(angle);
+      const b = .09 * sin(angle);
+      const d = Math.hypot(a, b);
+      const radius = images(d)[i % 2] * .81;
+      x = layer === 0 ? .81 * cos(angle) : radius * a / d;
+      y = layer === 0 ? .81 * sin(angle) : radius * b / d;
+      z = layer * .025;
+      gold = i % 2 ? .02 : .94;
+      spread = .009;
     } else {
       // Periodic interpolation between Particle Life snapshots, as in view 2.
       const j = 2 * ((i % 960) + 960 * Math.floor(t * 8));

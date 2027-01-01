@@ -10,6 +10,7 @@ import "../signature/signature.css";
 import "../sculpture/art.css";
 import "./site.css";
 
+const Light = lazy(() => import("../light/Light"));
 const Life = lazy(() => import("../life/Life"));
 const Sound = lazy(() => import("../sound/Sound"));
 const Dimensions = lazy(() => import("../dimensions/Dimensions"));
@@ -136,6 +137,7 @@ export default function Site() {
             <Fragment />
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/experiments/shape-of-light" element={<Light />} />
               <Route
                 path="/experiments/emergence-of-life"
                 element={<Life key={hash} />}

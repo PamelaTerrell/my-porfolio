@@ -20,7 +20,7 @@ export const pages = {
   "/work-with-me": ["Discuss Your Vision", "Commission a website, membership platform, mobile experience or full-stack application with Pamela J. Terrell, from product definition through launch and refinement."],
   "/about": ["Vision & Philosophy", "Explore how Pamela J. Terrell uses imagination, mathematics, design and engineering to turn open questions into purposeful digital products."],
   "/collaborate": ["Collaborate", "Share an original idea, a research question or a creative experiment with Pamela J. Terrell."],
-  "/experiments": ["Experiments · Beyond the Known", "Explore five interactive works of mathematical art from chaos to simulated life, then visit the Observatory, Signal Path and Genesis Engine.", "/life-exhibition.jpg", "The Emergence of Life, one of five works in Beyond the Known"],
+  "/experiments": ["Experiments · Beyond the Known", "Explore six interactive works of mathematical art from chaos to gravitational lensing, then visit the Observatory, Signal Path and Genesis Engine.", "/life-exhibition.jpg", "The Emergence of Life, one of five works in Beyond the Known"],
   "/experiments/architecture-of-chaos": [
     "The Architecture of Chaos · Beyond the Known",
     "Trace two paths that start almost together. Explore how tiny differences in starting conditions shape mathematical drawings of chaotic motion.",
@@ -47,6 +47,11 @@ export const pages = {
     "/life-exhibition.jpg", "The Emergence of Life with aqua and gold particles tracing a projected torus",
   ],
   "/experiments/observatory": ["The Observatory", "Discover connections between thirteen projects in an interactive atlas or browse a text index."],
+  "/experiments/shape-of-light": [
+    "The Shape of Light · Beyond the Known",
+    "Explore gravitational lensing. Align a galaxy into an Einstein ring, infer a hidden mass and discover how different lenses can produce the same arcs.",
+    "/images/beyond/shape-of-light.jpg", "The Shape of Light with two blue arcs from one simulated spiral galaxy",
+  ],
   "/experiments/laboratory": ["The Laboratory", "Follow five product decisions through Signal Path, an interactive engineering walkthrough."],
   "/experiments/genesis": ["Genesis Engine", "Pair two creations and save a reproducible Discovery Record with original harmonic artwork."],
   "/sculpture": ["Computational Sculpture", "Explore Emergence, Convergence, Continuum and Possibility, four digital sculptures drawn with mathematics and code."],

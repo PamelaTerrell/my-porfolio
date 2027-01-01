@@ -1,6 +1,6 @@
 import { it, expect } from "vitest";
 import { cloud } from "./sculpture";
-it.each([0, 1, 2, 3, 4])(
+it.each([0, 1, 2, 3, 4, 5])(
   "creates a bounded, repeatable preview for work %i",
   (id) => {
     const points = cloud(id, 4000);
@@ -9,7 +9,7 @@ it.each([0, 1, 2, 3, 4])(
       true,
     );
     expect(points).toEqual(cloud(id, 4000));
-    expect(points[0]).not.toBe(cloud((id + 1) % 5, 4000)[0]);
+    expect(points[0]).not.toBe(cloud((id + 1) % 6, 4000)[0]);
   },
 );
 import archive from "./entrance-samples.txt?raw";
