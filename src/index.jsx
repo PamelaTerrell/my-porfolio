@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./site/Site";
+import { Analytics } from "@vercel/analytics/react";
 import ScrollToTop from "./components/ScrollToTop";
 import "./index.css";
 
@@ -43,6 +44,11 @@ if (previews && ["parallax","signal","duet"].includes(concept)) {
     /^\/studio\/?$/.test(window.location.pathname)) {
   document.title = "Pamela J. Terrell | Founder & Full-Stack Product Developer";
   import("./studio/Studio").then(({ default: Studio }) => root.render(<Studio />));
+} else if (document.getElementById("immersion")) {
+  import("./immersion/start");
+  if (import.meta.env.PROD && /^(www\.)?pamelajterrell\.com$/.test(location.hostname)) {
+    root.render(<Analytics />);
+  }
 } else {
   root.render(
     <BrowserRouter>
