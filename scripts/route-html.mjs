@@ -7,7 +7,18 @@ const escapeHtml = (value) => value.replace(/[&<>"]/g, (character) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[character]
 );
 
+// Supply both entrances in the initial HTML, before any JS or WebGL runs.
+function homeFile(name) {
+  return readFileSync(new URL("../src/immersion/" + name, import.meta.url), "utf8");
+}
 function renderHead(html, page) {
+  if (page.canonical === getPageMetadata("/").canonical) {
+    const flame = readFileSync(new URL("../src/observatory/flame-256.png", import.meta.url)).toString("base64");
+    html = html.replace("initial-scale=1", "initial-scale=1,viewport-fit=cover")
+      .replace("#0b0d10", "#000000")
+      .replace("</head>", "<style>" + homeFile("home.css") + "</style></head>")
+      .replace(/<noscript>[\s\S]*?<\/noscript>/, homeFile("home.html").replace("__FLAME__", "data:image/png;base64," + flame));
+  }
   const tags = metadataTags(page).map(([tag, attributes]) =>
     `<${tag} data-route-meta ${Object.entries(attributes).map(([key, value]) =>
       `${key}="${escapeHtml(value)}"`

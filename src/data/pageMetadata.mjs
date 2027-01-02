@@ -16,7 +16,7 @@ export const nightListenerArtwork = {
 };
 
 export const pages = {
-  "/": ["Innovation, engineered. Founder & Full-Stack Product Developer", "Pamela J. Terrell transforms original ideas into purposeful technology through imagination, design and engineering. Explore her products and computational sculpture."],
+  "/": ["Celestial Architecture · Immersion", "Explore Pamela J. Terrell’s four-dimensional mathematical sculpture, Beyond the Known science exhibitions and professional portfolio of full-stack development projects."],
   "/work-with-me": ["Discuss Your Vision", "Commission a website, membership platform, mobile experience or full-stack application with Pamela J. Terrell, from product definition through launch and refinement."],
   "/about": ["Vision & Philosophy", "Explore how Pamela J. Terrell uses imagination, mathematics, design and engineering to turn open questions into purposeful digital products."],
   "/collaborate": ["Collaborate", "Share an original idea, a research question or a creative experiment with Pamela J. Terrell."],
